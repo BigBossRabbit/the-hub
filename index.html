@@ -5338,24 +5338,53 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     return out.join('\n');
   }
 
-  /* --- data --- */
-  function load() {
-    loadEl.style.display = 'block';
+  /* --- data: localStorage cache, stale-while-revalidate --- */
+  var CACHE_KEY = 'bhaCache', CACHE_VER = '2026-12-14';
+
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var wrapped = JSON.parse(raw);
+      if (!wrapped || wrapped.v !== CACHE_VER || !wrapped.d || !wrapped.d.cards) return null;
+      return wrapped.d;
+    } catch (e) { return null; }
+  }
+  function writeCache(d) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ v: CACHE_VER, d: d })); } catch (e) {}
+  }
+
+  function applyData(d) {
+    DATA = d;
+    buildChips();
+    render();
+    loadEl.style.display = 'none';
     errEl.style.display = 'none';
-    grid.innerHTML = '';
+  }
+
+  function revalidate() {
     fetch('black-history.json', { cache: 'no-cache' })
       .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(j) {
         if (!j || !j.cards || !j.cards.length) throw new Error('empty');
-        DATA = j;
-        buildChips();
-        render();
-        loadEl.style.display = 'none';
+        writeCache(j);
+        if (!DATA || j.generated !== DATA.generated || j.cards.length !== DATA.cards.length) applyData(j);
       })
       .catch(function() {
-        loadEl.style.display = 'none';
-        errEl.style.display = 'block';
+        if (!DATA) { loadEl.style.display = 'none'; errEl.style.display = 'block'; }
       });
+  }
+
+  function load() {
+    errEl.style.display = 'none';
+    var cached = readCache();
+    if (cached) {
+      applyData(cached);
+    } else {
+      loadEl.style.display = 'block';
+      grid.innerHTML = '';
+    }
+    revalidate();
   }
 
   function buildChips() {
@@ -5479,8 +5508,9 @@ window.aiq_toggleInternal=aiq_toggleInternal;
   var retryBtn = $('bhaRetry');
   if (retryBtn) retryBtn.addEventListener('click', load);
 
-  // lazy load on first entry to the view
+  // prefetch immediately; full load on first entry to the view
   var started = false;
+  revalidate();
   function kick() {
     if (started) return;
     var view = document.getElementById('view-black-history');
