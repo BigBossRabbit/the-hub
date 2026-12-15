@@ -2303,6 +2303,92 @@ ul, ol {
 </style>
 
 
+<style id="bha-reader-css">
+  /* ===== reader v2 ===== */
+  .bha-reader { position: relative; }
+  #bhaRTitle, .bha-reader-sub { display: none; }
+  #app #bhaRBody p, #app #bhaRBody li, #app #bhaRBody h1, #app #bhaRBody h2, #app #bhaRBody h3,
+  #app #bhaRBody div, #app #bhaRBody span, #app #bhaRBody td, #app #bhaRBody th { text-align: left; }
+  .bha-progress { position: sticky; top: 0; height: 2px; background: transparent; z-index: 5; }
+  .bha-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--ember)); transition: width .12s linear; }
+
+  .bha-hero { border: 1px solid var(--hairline); background: rgb(var(--surface-rgb)); padding: 30px 32px 26px; margin: 30px 0 44px; position: relative; overflow: hidden; }
+  .bha-hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent 60%); }
+  .bha-hero-eyebrow { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.22em; color: var(--ember); margin-bottom: 12px; }
+  .bha-hero h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 18px; color: var(--text); }
+  .bha-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bha-meta-chip { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text-dim); border: 1px solid var(--hairline); padding: 5px 11px; border-radius: 999px; background: rgb(var(--base-rgb)); }
+  .bha-meta-chip b { color: var(--text); font-weight: 500; }
+  .bha-grade-big { display: inline-flex; align-items: baseline; gap: 9px; border: 1px solid rgba(var(--gold-rgb),0.4); background: rgba(var(--gold-rgb),0.07); padding: 7px 14px; border-radius: 4px; }
+  .bha-grade-big i { font-style: normal; font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: var(--gold); }
+  .bha-grade-big span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; color: var(--text-dim); }
+
+  .bha-sec { margin: 0 0 52px; }
+  .bha-sec-label { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.24em; color: var(--gold); margin: 0 0 20px; }
+  .bha-sec-label::after { content: ""; flex: 1; height: 1px; background: var(--hairline-soft); }
+  .bha-sec-label em { font-style: normal; color: var(--text-faint); letter-spacing: 0.1em; }
+
+  .bha-frame { border-left: 2px solid var(--gold); background: rgba(var(--gold-rgb),0.05); padding: 18px 22px; font-size: 0.95rem; line-height: 1.78; color: var(--text-dim); }
+  .bha-verdict { border: 1px solid var(--hairline); border-left: 2px solid var(--teal); background: rgba(var(--teal-rgb),0.05); padding: 20px 24px; font-size: 0.96rem; line-height: 1.78; color: var(--text); }
+  .bha-verdict strong { color: var(--teal); }
+
+  .bha-tl { position: relative; padding-left: 30px; }
+  .bha-tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, rgba(var(--gold-rgb),0.5), rgba(var(--gold-rgb),0.12)); }
+  .bha-tl-item { position: relative; padding: 0 0 26px; }
+  .bha-tl-item:last-child { padding-bottom: 0; }
+  .bha-tl-item::before { content: ""; position: absolute; left: -27px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--base-rgb)); border: 2px solid var(--gold); }
+  .bha-tl-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 7px; }
+  .bha-tl-title { font-family: var(--serif); font-size: 1.06rem; color: var(--text); font-weight: 500; }
+  .bha-tl-grade { font-family: var(--mono); font-size: 0.62rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.08em; }
+  .bha-tl-grade.gA { color: var(--gold); border: 1px solid rgba(var(--gold-rgb),0.45); background: rgba(var(--gold-rgb),0.07); }
+  .bha-tl-grade.gB { color: var(--teal); border: 1px solid rgba(var(--teal-rgb),0.4); background: rgba(var(--teal-rgb),0.06); }
+  .bha-tl-grade.gC { color: var(--ember); border: 1px solid rgba(var(--ember-rgb),0.4); background: rgba(var(--ember-rgb),0.06); }
+  .bha-tl-grade.gD, .bha-tl-grade.gX { color: var(--text-dim); border: 1px solid var(--hairline); background: rgb(var(--surface-rgb)); }
+  .bha-tl-src { font-family: var(--mono); font-size: 0.7rem; color: var(--text-faint); }
+  .bha-tl-body { font-size: 0.92rem; line-height: 1.75; color: var(--text-dim); }
+
+  .bha-acc { border: 1px solid var(--hairline); border-radius: 4px; background: rgb(var(--surface-rgb)); margin-bottom: 10px; overflow: hidden; transition: border-color .2s; }
+  .bha-acc:hover { border-color: rgba(var(--gold-rgb),0.35); }
+  .bha-acc.open { border-color: rgba(var(--gold-rgb),0.5); }
+  .bha-acc-h { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer; padding: 15px 18px; font-family: inherit; color: var(--text); }
+  .bha-acc-ico { flex: 0 0 auto; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--gold-rgb),0.4); border-radius: 4px; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--gold); background: rgba(var(--gold-rgb),0.06); }
+  .bha-acc-t { flex: 1; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.01em; }
+  .bha-acc-n { font-family: var(--mono); font-size: 0.62rem; color: var(--text-faint); }
+  .bha-acc-arrow { font-size: 0.7rem; color: var(--text-dim); transition: transform .25s; }
+  .bha-acc.open .bha-acc-arrow { transform: rotate(180deg); color: var(--gold); }
+  .bha-acc-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .bha-acc.open .bha-acc-b { grid-template-rows: 1fr; }
+  .bha-acc-inner { overflow: hidden; min-height: 0; }
+  .bha-acc-inner > div { padding: 2px 18px 16px 62px; font-size: 0.9rem; line-height: 1.75; color: var(--text-dim); }
+
+  .bha-disp, .bha-srcs { list-style: none; margin: 0; padding: 0; }
+  .bha-disp li, .bha-srcs li { position: relative; padding: 0 0 12px 26px; font-size: 0.9rem; line-height: 1.72; color: var(--text-dim); }
+  .bha-disp li::before { content: "\25B7"; position: absolute; left: 2px; top: 1px; color: var(--ember); font-size: 0.72rem; }
+  .bha-disp li strong { color: var(--text); }
+  .bha-srcs li::before { content: "\2014"; position: absolute; left: 0; color: var(--text-faint); }
+  .bha-srcs li code { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; color: var(--gold); border: 1px solid rgba(var(--gold-rgb),0.35); padding: 1px 6px; border-radius: 3px; background: rgba(var(--gold-rgb),0.05); }
+  .bha-q li::before { content: "?"; position: absolute; left: 4px; top: 0; font-family: var(--mono); font-weight: 700; color: var(--gold); font-size: 0.85rem; }
+
+  .bha-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 58px 0 10px; padding-top: 26px; border-top: 1px solid var(--hairline); }
+  .bha-nav a { text-decoration: none; border: 1px solid var(--hairline); background: rgb(var(--surface-rgb)); padding: 14px 18px; transition: border-color .18s, background .18s; }
+  .bha-nav a:hover { border-color: rgba(var(--gold-rgb),0.5); background: rgb(var(--surface-lift-rgb)); }
+  .bha-nav .dir { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em; color: var(--text-faint); margin-bottom: 5px; }
+  .bha-nav .ttl { display: block; font-family: var(--serif); font-size: 0.95rem; color: var(--text); line-height: 1.35; }
+  .bha-nav a.next { text-align: right; }
+  .bha-nav .back { grid-column: 1 / -1; text-align: center; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--text-dim); padding: 10px; }
+  .bha-nav .back:hover { color: var(--gold); }
+
+  .bha-reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .bha-reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .bha-reveal { opacity: 1; transform: none; transition: none; } .bha-acc-b { transition: none; } }
+  @media (max-width: 720px) {
+    .bha-hero { padding: 22px 18px 20px; }
+    .bha-acc-inner > div { padding-left: 18px; }
+    .bha-tl { padding-left: 24px; }
+    .bha-tl-item::before { left: -21px; }
+  }
+</style>
+
 <style id="legal-css">
   /* ===== document views (terms + privacy) ===== */
   #view-terms, #view-privacy { display: none; }
@@ -3456,6 +3542,7 @@ ul, ol {
 
     <div class="bha-reader" id="bhaReader" role="dialog" aria-modal="true" aria-label="Archive card reader">
       <div class="bha-reader-bar">
+        <div class="bha-progress" aria-hidden="true"><i id="bhaProgress"></i></div>
         <div class="bha-reader-bar-in">
           <div class="bha-reader-crumb" id="bhaCrumb"></div>
           <button class="bha-reader-close" id="bhaClose" type="button">Close &times;</button>
@@ -5517,6 +5604,101 @@ window.aiq_toggleInternal=aiq_toggleInternal;
   }
 
   /* --- reader --- */
+  /* --- rich card renderer --- */
+  var GRADE_TXT = { A: 'contemporary primary', B: 'independent convergence', C: 'single later source', D: 'inference', X: 'unverifiable estimate' };
+  function gradeChip(g) {
+    return '<span class="bha-tl-grade g' + esc(g) + '">' + esc(g) + '</span>';
+  }
+  function secLabel(txt, count) {
+    return '<div class="bha-sec-label">' + esc(txt) + (count ? '<em>' + count + '</em>' : '') + '</div>';
+  }
+  function renderRich(c) {
+    var body = c.body.replace(/^#\s+.*\n/, '');
+    var secs = [];  // {name, text}
+    var re = /^## (.+)$/gm, m, last = null;
+    while ((m = re.exec(body))) {
+      var name = m[1].trim();
+      if (last) last.text = body.slice(last.start, m.index).trim();
+      secs.push(last = { name: name, start: m.index + m[0].length, text: '' });
+    }
+    if (last) last.text = body.slice(last.start).trim();
+
+    var html = '';
+    html += '<div class="bha-hero bha-reveal">'
+         +   '<div class="bha-hero-eyebrow">' + esc(c.era.toUpperCase()) + '</div>'
+         +   '<h1>' + esc(c.title) + '</h1>'
+         +   '<div class="bha-hero-meta">'
+         +     '<span class="bha-grade-big"><i>' + esc(c.grade) + '</i><span>' + esc(GRADE_TXT[c.grade] || c.grade.toUpperCase()) + '</span></span>'
+         +     (c.period ? '<span class="bha-meta-chip">PERIOD <b>' + esc(c.period) + '</b></span>' : '')
+         +     (c.region ? '<span class="bha-meta-chip">REGION <b>' + esc(c.region) + '</b></span>' : '')
+         +     '<span class="bha-meta-chip">' + c.words.toLocaleString() + ' WORDS</span>'
+         +   '</div></div>';
+
+    for (var s = 0; s < secs.length; s++) {
+      var name = secs[s].name.toLowerCase(), text = secs[s].text;
+      if (!text) continue;
+      if (name.indexOf('frame') === 0) {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">FRAME</div><div class="bha-frame">' + inline(text) + '</div></section>';
+      } else if (name.indexOf('observations') === 0) {
+        var items = text.split(/\n(?=\s*\d+\.\s)/), tl = '', n = 0;
+        for (var k = 0; k < items.length; k++) {
+          var it = items[k].replace(/^\s*\d+\.\s*/, '');
+          var hm = it.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/);
+          var title = hm ? hm[1] : 'Observation ' + (k + 1);
+          var rest = hm ? hm[2] : it;
+          var gm = rest.match(/^([\s\S]*?)\s*`([A-DX])`\s*([\u2014\u2013-])\s*([\s\S]*)$/);
+          var bodyTxt = gm ? gm[1] : rest, grade = gm ? gm[2] : '', srcTxt = gm ? gm[4] : '';
+          n++;
+          tl += '<div class="bha-tl-item bha-reveal"><div class="bha-tl-head"><span class="bha-tl-title">' + inline(title) + '</span>'
+             +  (grade ? gradeChip(grade) : '') + (srcTxt ? '<span class="bha-tl-src">' + inline(srcTxt) + '</span>' : '') + '</div>'
+             +  '<div class="bha-tl-body">' + inline(bodyTxt) + '</div></div>';
+        }
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">OBSERVATIONS <em>' + n + '</em></div><div class="bha-tl">' + tl + '</div></section>';
+      } else if (name.indexOf('what the record shows') === 0) {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">WHAT THE RECORD SHOWS</div><div class="bha-verdict">' + inline(text) + '</div></section>';
+      } else if (name.indexOf('lenses') === 0) {
+        var parts = text.split(/^### /m).filter(function(x) { return x.trim(); });
+        var acc = '';
+        for (var p = 0; p < parts.length; p++) {
+          var nl = parts[p].indexOf('\n');
+          var lt = parts[p].slice(0, nl).trim(), lb = parts[p].slice(nl + 1).trim();
+          acc += '<div class="bha-acc' + (p === 0 ? ' open' : '') + '" data-lens="' + p + '">'
+              +  '<button class="bha-acc-h" type="button" aria-expanded="' + (p === 0) + '">'
+              +  '<span class="bha-acc-ico">L' + (p + 1) + '</span><span class="bha-acc-t">' + esc(lt) + '</span>'
+              +  '<span class="bha-acc-arrow">\u25BE</span></button>'
+              +  '<div class="bha-acc-b"><div class="bha-acc-inner"><div>' + inline(lb) + '</div></div></div></div>';
+        }
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">LENSES <em>' + parts.length + '</em></div>' + acc + '</section>';
+      } else if (name.indexOf('counter') === 0) {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">COUNTER-READINGS &amp; DISPUTES</div><ul class="bha-disp">' + listItems(text) + '</ul></section>';
+      } else if (name.indexOf('sources') === 0) {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">SOURCES</div><ul class="bha-srcs">' + listItems(text) + '</ul></section>';
+      } else if (name.indexOf('open questions') === 0) {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">OPEN QUESTIONS</div><ul class="bha-disp bha-q">' + listItems(text) + '</ul></section>';
+      } else {
+        html += '<section class="bha-sec bha-reveal"><div class="bha-sec-label">' + esc(secs[s].name.toUpperCase()) + '</div>' + md(text) + '</section>';
+      }
+    }
+
+    var idx = -1;
+    for (var q = 0; q < DATA.cards.length; q++) if (DATA.cards[q].id === c.id) { idx = q; break; }
+    var prev = idx > 0 ? DATA.cards[idx - 1] : null;
+    var next = idx < DATA.cards.length - 1 ? DATA.cards[idx + 1] : null;
+    html += '<div class="bha-nav">'
+         +  (prev ? '<a href="#" data-nav="' + esc(prev.id) + '"><span class="dir">\u2190 PREVIOUS</span><span class="ttl">' + esc(prev.title) + '</span></a>' : '<span></span>')
+         +  (next ? '<a href="#" class="next" data-nav="' + esc(next.id) + '"><span class="dir">NEXT \u2192</span><span class="ttl">' + esc(next.title) + '</span></a>' : '<span></span>')
+         +  '<a href="#" class="back" data-nav="close">BACK TO ARCHIVE</a></div>';
+    return html;
+  }
+  function listItems(text) {
+    var out = '', items = text.split(/\n(?=\s*[-*]\s)/);
+    for (var i = 0; i < items.length; i++) {
+      var t = items[i].replace(/^\s*[-*]\s*/, '').trim();
+      if (t) out += '<li>' + inline(t) + '</li>';
+    }
+    return out;
+  }
+
   function openCard(id) {
     if (!DATA) return;
     var c = null;
@@ -5524,9 +5706,7 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     if (!c) return;
     openId = id;
     $('bhaCrumb').textContent = c.era + ' / ' + c.gradeRaw;
-    $('bhaRTitle').textContent = c.title;
-    $('bhaRSub').innerHTML = [c.period, c.region, c.words.toLocaleString() + ' words'].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ');
-    $('bhaRBody').innerHTML = md(c.body);
+    $('bhaRBody').innerHTML = renderRich(c);
     reader.classList.add('open');
     reader.scrollTop = 0;
     if (!REDUCED) {
@@ -5542,6 +5722,41 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     openId = null;
     reader.classList.remove('open');
     reader.style.opacity = '';
+  }
+
+  var progEl = $('bhaProgress');
+  reader.addEventListener('scroll', function() {
+    if (!progEl) return;
+    var max = reader.scrollHeight - reader.clientHeight;
+    progEl.style.width = (max > 0 ? Math.min(100, (reader.scrollTop / max) * 100) : 0) + '%';
+  }, { passive: true });
+
+  var bodyEl = $('bhaRBody');
+  bodyEl.addEventListener('click', function(e) {
+    var nav = e.target.closest('[data-nav]');
+    if (nav) {
+      e.preventDefault();
+      var id = nav.getAttribute('data-nav');
+      if (id === 'close') closeCard();
+      else if (DATA) openCard(id);
+      return;
+    }
+    var h = e.target.closest('.bha-acc-h');
+    if (h) {
+      var acc = h.parentElement;
+      var open = acc.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  });
+
+  if ('IntersectionObserver' in window && !REDUCED) {
+    var ro = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } });
+    }, { root: reader, rootMargin: '0px 0px -8% 0px', threshold: 0.02 });
+    var mo = new MutationObserver(function() {
+      bodyEl.querySelectorAll('.bha-reveal:not(.in)').forEach(function(el) { ro.observe(el); });
+    });
+    mo.observe(bodyEl, { childList: true });
   }
 
   /* --- wiring (all null-guarded) --- */
