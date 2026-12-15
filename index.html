@@ -2303,6 +2303,69 @@ ul, ol {
 </style>
 
 
+<style id="legal-css">
+  /* ===== document views (terms + privacy) ===== */
+  #view-terms, #view-privacy { display: none; }
+  #view-terms.active, #view-privacy.active { display: block; }
+
+  .doc-wrap { max-width: 1060px; margin: 0 auto; padding: 96px 28px 110px; }
+  .doc-head { max-width: 680px; margin-bottom: 54px; }
+  .doc-head .eyebrow { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.22em; color: var(--ember); margin-bottom: 18px; display: block; }
+  #app #view-terms p, #app #view-terms li, #app #view-terms h1, #app #view-terms h2,
+  #app #view-privacy p, #app #view-privacy li, #app #view-privacy h1, #app #view-privacy h2,
+  #app #view-terms .doc-plain-label, #app #view-privacy .doc-plain-label { text-align: left; }
+  .doc-head h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.04; margin: 0 0 20px; color: var(--text); }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); border-top: 1px solid var(--hairline); padding-top: 16px; }
+  .doc-meta span b { color: var(--text); font-weight: 500; }
+
+  .doc-cols { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .doc-toc { position: sticky; top: 150px; }
+  .doc-toc-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--text-faint); margin-bottom: 14px; }
+  .doc-toc a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; text-decoration: none; color: var(--text-dim); font-size: 0.82rem; line-height: 1.45; border-left: 1px solid var(--hairline); padding-left: 14px; margin-left: -15px; transition: color .18s, border-color .18s; }
+  .doc-toc a:hover { color: var(--text); }
+  .doc-toc a.on { color: var(--gold); border-left-color: var(--gold); }
+  .doc-toc a i { font-style: normal; font-family: var(--mono); font-size: 0.66rem; color: var(--text-faint); }
+
+  .doc-body { max-width: 680px; }
+  .doc-summary { border: 1px solid var(--hairline); background: rgb(var(--surface-rgb)); padding: 22px 24px 20px; margin-bottom: 58px; }
+  .doc-summary .doc-plain-label { margin-top: 0; }
+  .doc-summary ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .doc-summary li { position: relative; padding: 0 0 9px 22px; font-size: 0.86rem; line-height: 1.65; color: var(--text-dim); text-align: left; }
+  .doc-summary li:last-child { padding-bottom: 0; }
+  .doc-summary li::before { content: "\2192"; position: absolute; left: 0; color: var(--gold); font-family: var(--mono); font-size: 0.8rem; }
+
+  .doc-sec { position: relative; padding: 0 0 54px; margin-bottom: 54px; border-bottom: 1px solid var(--hairline-soft); scroll-margin-top: 170px; }
+  .doc-sec:last-of-type { border-bottom: 0; margin-bottom: 0; }
+  .doc-num { position: absolute; top: -6px; right: 0; font-family: var(--mono); font-size: 4.6rem; line-height: 1; color: rgba(var(--gold-rgb),0.10); font-weight: 600; pointer-events: none; }
+  .doc-sec h2 { font-family: var(--serif); font-weight: 500; font-size: 1.55rem; letter-spacing: -0.01em; line-height: 1.2; color: var(--text); margin: 0 0 18px; padding-right: 70px; text-align: left; }
+  .doc-sec p { font-size: 0.95rem; line-height: 1.78; color: var(--text-dim); margin: 0 0 14px; text-align: left; }
+  .doc-sec p b, .doc-sec p strong { color: var(--text); font-weight: 600; }
+  .doc-sec ul { margin: 14px 0 16px; padding: 0; list-style: none; }
+  .doc-sec li { position: relative; padding: 0 0 9px 24px; font-size: 0.92rem; line-height: 1.7; color: var(--text-dim); text-align: left; }
+  .doc-sec li::before { content: "\2014"; position: absolute; left: 0; color: var(--ember); font-family: var(--mono); }
+  .doc-plain { border-left: 2px solid var(--gold); background: rgba(var(--gold-rgb),0.045); padding: 14px 18px 13px; margin: 20px 0 4px; }
+  .doc-plain-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--gold); margin: 0 0 8px; }
+  .doc-plain p { font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; margin: 0; color: var(--text-dim); text-align: left; }
+  .doc-plain p + p { margin-top: 8px; }
+
+  .doc-contact { border: 1px solid var(--hairline); background: rgb(var(--surface-rgb)); padding: 26px 28px; }
+  .doc-contact h2 { padding-right: 0; }
+  .doc-contact .doc-plain { border-left-color: var(--ember); background: rgba(var(--ember-rgb),0.05); }
+
+  @media (max-width: 860px) {
+    .doc-wrap { padding: 70px 20px 90px; }
+    .doc-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .doc-cols > * { min-width: 0; }
+    .doc-toc { position: static; border-bottom: 1px solid var(--hairline); padding-bottom: 18px; }
+    .doc-toc .doc-toc-links { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+    .doc-toc .doc-toc-links::-webkit-scrollbar { display: none; }
+    .doc-toc a { border-left: 0; padding: 7px 13px; margin-left: 0; border: 1px solid var(--hairline); white-space: nowrap; border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; }
+    .doc-toc a.on { border-color: var(--gold); }
+    .doc-num { font-size: 3.4rem; }
+    .doc-sec { scroll-margin-top: 120px; }
+  }
+</style>
+
 <style id="leaf-links">
 /* v7 — the two leaves, reachable from the hub. Hub = front door, never a dependency:
    each leaf stands alone (GTO rule), the hub only points at them. */
@@ -3147,143 +3210,168 @@ ul, ol {
 </section>
 
 
-  <!-- ==========================================
+    <!-- ==========================================
        VIEW: #/terms
        ========================================== -->
   <section class="view" id="view-terms">
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <h1 class="display" style="text-align:center;margin-bottom:16px;">Terms & Conditions</h1>
-          <p class="body-md" style="text-align:center;margin-bottom:40px;color:var(--text-dim);">Last Updated: August 2026</p>
+    <div class="doc-wrap">
+      <header class="doc-head">
+        <span class="eyebrow">LEGAL &middot; OKIN ENT</span>
+        <h1>Terms &amp; Conditions</h1>
+        <div class="doc-meta">
+          <span><b>OKIN Trading Enterprises CC</b></span>
+          <span>Windhoek, Namibia</span>
+          <span>Version 2.0</span>
+          <span>Last updated <b>August 2026</b></span>
         </div>
-      </div>
-    </div>
+      </header>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">1. Introduction</h2>
-            <p class="card-body" style="text-align:center;">Welcome to The Hub by OKIN Ent ("we," "our," or "us"). By accessing or using our website, services, and applications (collectively, the "Services"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, please do not use our Services.</p>
-            <p class="card-body" style="text-align:center;">These Terms constitute a legally binding agreement between you and OKIN Trading Enterprises CC (hereinafter referred to as "OKIN.Ent") regarding your use of the Services.</p>
+      <div class="doc-cols">
+        <nav class="doc-toc" aria-label="Sections">
+          <div class="doc-toc-label">SECTIONS</div>
+          <div class="doc-toc-links">
+            <a href="#t1" data-doc="t1"><i>01</i> Introduction</a>
+            <a href="#t2" data-doc="t2"><i>02</i> Use of Services</a>
+            <a href="#t3" data-doc="t3"><i>03</i> Intellectual Property</a>
+            <a href="#t4" data-doc="t4"><i>04</i> Bitcoin &amp; Financial Disclaimers</a>
+            <a href="#t5" data-doc="t5"><i>05</i> Limitation of Liability</a>
+            <a href="#t6" data-doc="t6"><i>06</i> Changes to Terms</a>
+            <a href="#t7" data-doc="t7"><i>07</i> Contact</a>
           </div>
-        </div>
-      </div>
-    </div>
+        </nav>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">2. Use of Services</h2>
-            <p class="card-body" style="text-align:center;">You agree to use the Services only for lawful purposes and in accordance with these Terms. You are responsible for ensuring that your use of the Services complies with all applicable laws and regulations.</p>
-            <ul class="card-body" style="padding-left:20px;">
+        <div class="doc-body">
+          <div class="doc-summary">
+            <p class="doc-plain-label">THE SHORT VERSION</p>
+            <ul>
+              <li>Using The Hub means you accept these terms &mdash; the full text below is the binding agreement.</li>
+              <li>Use the Services lawfully; don't interfere with them or try to break in.</li>
+              <li>Bitcoin is volatile. You are responsible for your own keys and wallets.</li>
+              <li>The Hub is not a bank or financial adviser, and our liability is limited.</li>
+            </ul>
+          </div>
+
+          <div class="doc-sec" id="t1">
+            <span class="doc-num">01</span>
+            <h2>Introduction</h2>
+            <p>Welcome to The Hub by OKIN Ent ("we," "our," or "us"). By accessing or using our website, services, and applications (collectively, the "Services"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, please do not use our Services.</p>
+            <p>These Terms constitute a legally binding agreement between you and OKIN Trading Enterprises CC (hereinafter referred to as "OKIN.Ent") regarding your use of the Services.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>If you're here, these rules apply to you. If you don't accept them, the door is always open to leave.</p></div>
+          </div>
+
+          <div class="doc-sec" id="t2">
+            <span class="doc-num">02</span>
+            <h2>Use of Services</h2>
+            <p>You agree to use the Services only for lawful purposes and in accordance with these Terms. You are responsible for ensuring that your use of the Services complies with all applicable laws and regulations.</p>
+            <ul>
               <li>You must not use the Services for any illegal or unauthorized purpose.</li>
               <li>You must not attempt to interfere with or disrupt the integrity or performance of the Services.</li>
               <li>You must not attempt to gain unauthorized access to the Services or related systems or networks.</li>
             </ul>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Use it honestly, don't break it, don't break into it.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">3. Intellectual Property</h2>
-            <p class="card-body" style="text-align:center;">The Services and their original content, features, and functionality are and will remain the exclusive property of OKIN.Ent and its licensors. The Services are protected by copyright, trademark, and other laws of both Namibia and foreign countries.</p>
-            <p class="card-body" style="text-align:center;">Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of OKIN.Ent.</p>
+          <div class="doc-sec" id="t3">
+            <span class="doc-num">03</span>
+            <h2>Intellectual Property</h2>
+            <p>The Services and their original content, features, and functionality are and will remain the exclusive property of OKIN.Ent and its licensors. The Services are protected by copyright, trademark, and other laws of both Namibia and foreign countries.</p>
+            <p>Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of OKIN.Ent.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>What we built is ours. Ask before you put our name or marks on something of yours.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">4. Bitcoin and Financial Disclaimers</h2>
-            <p class="card-body" style="text-align:center;">The Services may involve the use of Bitcoin and other digital assets. You acknowledge and agree that:</p>
-            <ul class="card-body" style="padding-left:20px;">
+          <div class="doc-sec" id="t4">
+            <span class="doc-num">04</span>
+            <h2>Bitcoin and Financial Disclaimers</h2>
+            <p>The Services may involve the use of Bitcoin and other digital assets. You acknowledge and agree that:</p>
+            <ul>
               <li>We are not a financial institution, bank, or licensed financial advisor.</li>
               <li>The value of Bitcoin can be volatile and may result in the loss of your funds.</li>
               <li>You are solely responsible for the security of your private keys and digital wallets.</li>
               <li>We do not have control over the Bitcoin network and cannot guarantee transaction confirmation or speed.</li>
             </ul>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Self-custody is real custody. We can't reverse a transaction, recover a key, or promise where the price goes.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">5. Limitation of Liability</h2>
-            <p class="card-body" style="text-align:center;">In no event shall OKIN.Ent, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Services.</p>
+          <div class="doc-sec" id="t5">
+            <span class="doc-num">05</span>
+            <h2>Limitation of Liability</h2>
+            <p>In no event shall OKIN.Ent, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Services.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>We're not on the hook for knock-on losses tied to your use of the Services.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">6. Changes to Terms</h2>
-            <p class="card-body" style="text-align:center;">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+          <div class="doc-sec" id="t6">
+            <span class="doc-num">06</span>
+            <h2>Changes to Terms</h2>
+            <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Terms can change. Big changes get notice before they take effect.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">7. Contact</h2>
-            <p class="card-body" style="text-align:center;">If you have any questions about these Terms, please contact us via our social media channels or through the Connect page on this site.</p>
+          <div class="doc-sec doc-contact" id="t7">
+            <span class="doc-num">07</span>
+            <h2>Contact</h2>
+            <p>If you have any questions about these Terms, please contact us via our social media channels or through the Connect page on this site.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Questions? Reach us on social or through the Connect page.</p></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
+
+    <!-- ==========================================
        VIEW: #/privacy
        ========================================== -->
   <section class="view" id="view-privacy">
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <h1 class="display" style="text-align:center;margin-bottom:16px;">Privacy Policy</h1>
-          <p class="body-md" style="text-align:center;margin-bottom:40px;color:var(--text-dim);">Last Updated: August 2026</p>
+    <div class="doc-wrap">
+      <header class="doc-head">
+        <span class="eyebrow">LEGAL &middot; OKIN ENT</span>
+        <h1>Privacy Policy</h1>
+        <div class="doc-meta">
+          <span><b>OKIN Trading Enterprises CC</b></span>
+          <span>Windhoek, Namibia</span>
+          <span>Version 2.0</span>
+          <span>Last updated <b>August 2026</b></span>
         </div>
-      </div>
-    </div>
+      </header>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">1. Information Collection</h2>
-            <p class="card-body" style="text-align:center;">We prioritize your privacy and data sovereignty. Unlike traditional web services, we minimize the data we collect.</p>
-            <p class="card-body" style="text-align:center;"><strong>Personal Data:</strong> We do not require you to create an account to use most of our public informational pages. If you choose to contact us or sign up for specific services, we may collect information you voluntarily provide, such as your name and email address.</p>
-            <p class="card-body" style="text-align:center;"><strong>Usage Data:</strong> We may collect non-identifiable information about how the Service is accessed and used ("Usage Data"). This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
+      <div class="doc-cols">
+        <nav class="doc-toc" aria-label="Sections">
+          <div class="doc-toc-label">SECTIONS</div>
+          <div class="doc-toc-links">
+            <a href="#p1" data-doc="p1"><i>01</i> Information Collection</a>
+            <a href="#p2" data-doc="p2"><i>02</i> Use of Data</a>
+            <a href="#p3" data-doc="p3"><i>03</i> Data Security</a>
+            <a href="#p4" data-doc="p4"><i>04</i> Third-Party Services</a>
+            <a href="#p5" data-doc="p5"><i>05</i> Links to Other Sites</a>
+            <a href="#p6" data-doc="p6"><i>06</i> Contact</a>
           </div>
-        </div>
-      </div>
-    </div>
+        </nav>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">2. Use of Data</h2>
-            <p class="card-body" style="text-align:center;">OKIN Trading Enterprises CC (hereinafter referred to as "OKIN.Ent") uses the collected data for various purposes:</p>
-            <ul class="card-body" style="padding-left:20px;">
+        <div class="doc-body">
+          <div class="doc-summary">
+            <p class="doc-plain-label">THE SHORT VERSION</p>
+            <ul>
+              <li>Public pages need no account, and we collect as little as we can get away with.</li>
+              <li>Your data is used to run and improve the Services &mdash; not sold, ever.</li>
+              <li>Nothing online is perfectly secure, so we recommend self-custody and privacy-preserving tools.</li>
+              <li>Service providers only touch your data to do their job for us.</li>
+            </ul>
+          </div>
+
+          <div class="doc-sec" id="p1">
+            <span class="doc-num">01</span>
+            <h2>Information Collection</h2>
+            <p>We prioritize your privacy and data sovereignty. Unlike traditional web services, we minimize the data we collect.</p>
+            <p><strong>Personal Data:</strong> We do not require you to create an account to use most of our public informational pages. If you choose to contact us or sign up for specific services, we may collect information you voluntarily provide, such as your name and email address.</p>
+            <p><strong>Usage Data:</strong> We may collect non-identifiable information about how the Service is accessed and used ("Usage Data"). This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Public pages: no account needed. Contact or sign-up: we keep what you give us. Like most sites, we see standard technical logs.</p></div>
+          </div>
+
+          <div class="doc-sec" id="p2">
+            <span class="doc-num">02</span>
+            <h2>Use of Data</h2>
+            <p>OKIN Trading Enterprises CC (hereinafter referred to as "OKIN.Ent") uses the collected data for various purposes:</p>
+            <ul>
               <li>To provide and maintain the Service</li>
               <li>To notify you about changes to our Service</li>
               <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
@@ -3292,58 +3380,44 @@ ul, ol {
               <li>To monitor the usage of the Service</li>
               <li>To detect, prevent and address technical issues</li>
             </ul>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Your data runs the Service, fixes problems, and makes it better. Nothing more exotic than that.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">3. Data Security</h2>
-            <p class="card-body" style="text-align:center;">The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
-            <p class="card-body" style="text-align:center;">We strongly encourage the use of self-custodial tools and privacy-preserving technologies when interacting with the Bitcoin network.</p>
+          <div class="doc-sec" id="p3">
+            <span class="doc-num">03</span>
+            <h2>Data Security</h2>
+            <p>The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+            <p>We strongly encourage the use of self-custodial tools and privacy-preserving technologies when interacting with the Bitcoin network.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Nothing online is perfectly safe, ours included. Hold your own keys and keep your own counsel.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">4. Third-Party Services</h2>
-            <p class="card-body" style="text-align:center;">We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.</p>
-            <p class="card-body" style="text-align:center;">These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
+          <div class="doc-sec" id="p4">
+            <span class="doc-num">04</span>
+            <h2>Third-Party Services</h2>
+            <p>We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.</p>
+            <p>These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Contractors see only what their job requires, and only to do that job.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">5. Links to Other Sites</h2>
-            <p class="card-body" style="text-align:center;">Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit.</p>
-            <p class="card-body" style="text-align:center;">We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+          <div class="doc-sec" id="p5">
+            <span class="doc-num">05</span>
+            <h2>Links to Other Sites</h2>
+            <p>Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit.</p>
+            <p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Off-site is off our hands &mdash; read their policies, not just ours.</p></div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section">
-      <div class="grid">
-        <div class="col-full">
-          <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
-            <h2 class="card-title" style="text-align:center;">6. Contact</h2>
-            <p class="card-body" style="text-align:center;">If you have any questions about this Privacy Policy, please contact us via our social media channels or through the Connect page on this site.</p>
+          <div class="doc-sec doc-contact" id="p6">
+            <span class="doc-num">06</span>
+            <h2>Contact</h2>
+            <p>If you have any questions about this Privacy Policy, please contact us via our social media channels or through the Connect page on this site.</p>
+            <div class="doc-plain"><p class="doc-plain-label">IN PLAIN TERMS</p><p>Questions? Reach us on social or through the Connect page.</p></div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <!-- ==========================================
        VIEW: #/black-history — the archive
        ========================================== -->
@@ -5522,5 +5596,50 @@ window.aiq_toggleInternal=aiq_toggleInternal;
   kick();
 })();
 </script>
+<script id="legal-js">
+/* ===== legal doc TOC (terms + privacy) ===== */
+(function () {
+  'use strict';
+  function wire(viewId) {
+    var view = document.getElementById(viewId);
+    if (!view) return;
+    var links = Array.prototype.slice.call(view.querySelectorAll('.doc-toc a'));
+    var secs = Array.prototype.slice.call(view.querySelectorAll('.doc-sec'));
+    if (!links.length || !secs.length) return;
+    function scrollToSec(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        scrollToSec(a.getAttribute('data-doc'));
+      });
+    });
+    var current = '';
+    function mark() {
+      var pos = null, best = null;
+      secs.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= 220 && (pos === null || r.top > pos)) { pos = r.top; best = s; }
+      });
+      var id = best ? best.id : secs[0].id;
+      if (id === current) return;
+      current = id;
+      links.forEach(function (a) {
+        a.classList.toggle('on', a.getAttribute('data-doc') === id);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      window.addEventListener('scroll', mark, { passive: true });
+      mark();
+    }
+  }
+  function init() { wire('view-terms'); wire('view-privacy'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
