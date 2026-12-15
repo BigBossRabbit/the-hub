@@ -2324,6 +2324,92 @@ ul, ol {
 .nav-link.nav-leaf::after { content: ""; }
 @media (max-width: 760px) { .top-nav .nav-leaf { display: none; } }
 </style>
+<style id="bha-css">
+/* ===== BLACK HISTORY ARCHIVE VIEW (#/black-history) ===== */
+.bha-wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.bha-hero { padding: var(--sp6) 0 var(--sp4); text-align: center; position: relative; overflow: hidden; }
+.bha-hero .eyebrow { text-align: center; }
+.bha-hero h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; margin: 12px 0 16px; }
+.bha-hero .lede { max-width: 660px; margin: 0 auto; color: var(--text-dim); font-size: 1rem; line-height: 1.7; text-align: center; }
+.bha-stats { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.bha-stat { font-family: var(--mono); text-align: center; }
+.bha-stat b { display: block; font-size: 1.5rem; font-weight: 500; color: var(--text); letter-spacing: -0.01em; }
+.bha-stat span { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+.bha-controls { position: sticky; top: 132px; z-index: 6; background: rgba(var(--base-rgb),0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 13px 0 11px; margin-top: var(--sp4); }
+.bha-controls-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bha-search { flex: 1 1 260px; min-width: 200px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 2px; color: var(--text); font-family: var(--mono); font-size: 0.78rem; padding: 10px 14px; outline: none; transition: border-color 0.2s; }
+.bha-search::placeholder { color: var(--text-dim); }
+.bha-search:focus { border-color: rgba(var(--ember-rgb),0.7); }
+.bha-grade-chips { display: flex; gap: 6px; }
+.bha-gchip { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; padding: 7px 11px; border: 1px solid var(--hairline); border-radius: 999px; background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+.bha-gchip:hover { color: var(--text); border-color: rgba(var(--gold-rgb),0.5); }
+.bha-gchip.on { color: var(--base); background: var(--text); border-color: var(--text); }
+.bha-era-rail { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+.bha-era-rail::-webkit-scrollbar { display: none; }
+.bha-chip { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; padding: 6px 13px; border: 1px solid var(--hairline); border-radius: 999px; background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+.bha-chip:hover { color: var(--text); border-color: rgba(var(--ember-rgb),0.55); }
+.bha-chip.on { color: var(--base); background: var(--ember); border-color: var(--ember); }
+.bha-chip .n { opacity: 0.65; margin-left: 5px; }
+.bha-meta-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0 4px; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+.bha-meta-line .count { color: var(--ember); }
+.bha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 13px; padding: 10px 0 70px; }
+.bha-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 3px; padding: 17px 17px 13px; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.bha-card:hover { transform: translateY(-3px); border-color: rgba(var(--gold-rgb),0.55); box-shadow: 0 14px 34px rgba(0,0,0,0.45); }
+.bha-card:focus-visible { outline: 1px solid var(--ember); outline-offset: 2px; }
+.bha-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bha-card-era { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+.bha-badge { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 2px; border: 1px solid; flex-shrink: 0; }
+.bha-badge.g-A { color: var(--green); border-color: rgba(var(--green-rgb),0.55); }
+.bha-badge.g-B { color: var(--teal); border-color: rgba(var(--teal-rgb),0.55); }
+.bha-badge.g-C { color: var(--gold); border-color: rgba(var(--gold-rgb),0.55); }
+.bha-badge.g-X { color: var(--danger); border-color: rgba(var(--danger-rgb),0.6); }
+.bha-badge.g-mixed { color: var(--text-dim); border-color: var(--hairline); }
+.bha-card-title { font-family: var(--serif); font-size: 1.13rem; font-weight: 500; line-height: 1.28; margin: 9px 0 4px; color: var(--text); }
+.bha-card-period { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; color: var(--text-dim); }
+.bha-card-lenses { font-family: var(--mono); font-size: 0.6rem; line-height: 1.65; color: var(--text-dim); margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--hairline-soft); }
+.bha-card-lenses b { color: rgba(var(--gold-rgb),0.85); font-weight: 400; }
+.bha-empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-dim); font-family: var(--mono); font-size: 0.8rem; }
+.bha-note { text-align: center; padding: 0 0 70px; }
+.bha-note .card-body { color: var(--text-dim); font-size: 0.8rem; }
+/* Reader overlay */
+.bha-reader { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(var(--base-rgb),0.985); overflow-y: auto; overscroll-behavior: contain; }
+.bha-reader.open { display: block; }
+.bha-reader-bar { position: sticky; top: 132px; z-index: 2; background: rgba(var(--base-rgb),0.95); border-bottom: 1px solid var(--hairline); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.bha-reader-bar-in { max-width: 820px; margin: 0 auto; padding: 12px 28px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.bha-reader-crumb { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bha-reader-close { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); background: transparent; border: 1px solid var(--hairline); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.bha-reader-close:hover { border-color: var(--ember); color: var(--ember); }
+.bha-reader-inner { max-width: 820px; margin: 0 auto; padding: 132px 28px 90px; }
+.bha-reader h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; margin: 10px 0 6px; }
+.bha-reader-sub { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 26px; line-height: 2; }
+.bha-md { color: var(--text); font-size: 0.94rem; line-height: 1.75; }
+.bha-md h2 { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ember); margin: 38px 0 14px; padding-top: 22px; border-top: 1px solid var(--hairline); }
+.bha-md h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.bha-md h3 { font-family: var(--serif); font-size: 1.08rem; font-weight: 500; color: var(--gold); margin: 26px 0 10px; }
+.bha-md p { margin: 0 0 14px; }
+.bha-md ul, .bha-md ol { margin: 0 0 16px; padding-left: 22px; }
+.bha-md li { margin-bottom: 8px; }
+.bha-md li::marker { color: var(--ember); }
+.bha-md blockquote { border-left: 2px solid var(--ember); margin: 18px 0; padding: 4px 18px; color: var(--text-dim); }
+.bha-md code { font-family: var(--mono); font-size: 0.82em; background: var(--surface-lift); border: 1px solid var(--hairline-soft); border-radius: 2px; padding: 1px 6px; color: var(--teal); }
+.bha-md table { border-collapse: collapse; width: 100%; margin: 18px 0 22px; font-family: var(--mono); font-size: 0.68rem; line-height: 1.6; display: block; overflow-x: auto; }
+.bha-md th, .bha-md td { border: 1px solid var(--hairline); padding: 7px 10px; text-align: left; vertical-align: top; }
+.bha-md th { background: var(--surface-lift); color: var(--gold); font-weight: 500; letter-spacing: 0.06em; }
+.bha-md td { color: var(--text); }
+.bha-md hr { border: 0; border-top: 1px solid var(--hairline); margin: 26px 0; }
+.bha-md strong { color: var(--text); font-weight: 600; }
+.bha-load, .bha-error { text-align: center; padding: 70px 20px; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text-dim); }
+.bha-error { color: var(--danger); display: none; }
+.bha-error button { display: block; margin: 18px auto 0; }
+@media (max-width: 720px) {
+  .bha-grid { grid-template-columns: 1fr; }
+  .bha-stats { gap: 22px; }
+  .bha-reader-inner { padding: 58px 20px 70px; }
+  .bha-controls { top: 58px; }
+  .bha-reader-bar { top: 58px; }
+}
+</style>
+
 <body>
 
 <div class="grain-overlay" aria-hidden="true"></div>
@@ -2479,6 +2565,7 @@ ul, ol {
   <a href="#/solutions" class="nav-link" data-route="/solutions">Solutions</a>
   <a href="#/philosophy" class="nav-link door-philosophy" data-route="/philosophy">Philosophy</a>
   <a href="#/assess" class="nav-link" data-route="/assess">Assess</a>
+  <a href="#/black-history" class="nav-link" data-route="/black-history">Archive</a>
   <a href="https://gto.okinent.org" class="nav-link nav-leaf" rel="noopener">GTO Labs</a>
 </nav>
 
@@ -3257,6 +3344,54 @@ ul, ol {
       </div>
     </div>
   </section>
+  <!-- ==========================================
+       VIEW: #/black-history — the archive
+       ========================================== -->
+  <section class="view" id="view-black-history" aria-label="Black History Archive">
+    <div class="bha-hero">
+      <div class="bg-word" aria-hidden="true" style="top:0;right:0;">MEMORY</div>
+      <div class="bha-wrap">
+        <div class="eyebrow" style="color: var(--ember);">The Archive</div>
+        <h1>Black History<br><span style="color: var(--ember);">Archive.</span></h1>
+        <p class="lede">A field-note corpus anchored on Chancellor Williams&rsquo; <em>The Destruction of Black Civilization</em> — every claim graded for evidence, every event read through all the witness lenses, from the deep human record to the present.</p>
+        <div class="bha-stats" id="bhaStats"></div>
+      </div>
+    </div>
+
+    <div class="bha-controls">
+      <div class="bha-wrap">
+        <div class="bha-controls-row">
+          <input type="search" class="bha-search" id="bhaSearch" placeholder="Search 88 cards — titles, lenses, full text&hellip;" aria-label="Search the archive">
+          <div class="bha-grade-chips" id="bhaGrades" role="group" aria-label="Filter by evidence grade"></div>
+        </div>
+        <div class="bha-era-rail" id="bhaEras" role="group" aria-label="Filter by era"></div>
+      </div>
+    </div>
+
+    <div class="bha-wrap">
+      <div class="bha-meta-line"><span id="bhaShown"></span><span id="bhaWords"></span></div>
+      <div class="bha-load" id="bhaLoad">OPENING THE ARCHIVE&hellip;</div>
+      <div class="bha-error" id="bhaError">The archive data did not load.<button class="bha-reader-close" id="bhaRetry" type="button">Retry</button></div>
+      <div class="bha-grid" id="bhaGrid"></div>
+      <div class="bha-note">
+        <p class="card-body">Grades: <b>A</b> contemporary primary record &middot; <b>B</b> peer-reviewed reconstruction &middot; <b>C</b> secondary synthesis &middot; <b>X</b> unverifiable estimate, basis stated. No claim here is flat fact — the grade travels with it.</p>
+      </div>
+    </div>
+
+    <div class="bha-reader" id="bhaReader" role="dialog" aria-modal="true" aria-label="Archive card reader">
+      <div class="bha-reader-bar">
+        <div class="bha-reader-bar-in">
+          <div class="bha-reader-crumb" id="bhaCrumb"></div>
+          <button class="bha-reader-close" id="bhaClose" type="button">Close &times;</button>
+        </div>
+      </div>
+      <div class="bha-reader-inner">
+        <h1 id="bhaRTitle"></h1>
+        <div class="bha-reader-sub" id="bhaRSub"></div>
+        <div class="bha-md" id="bhaRBody"></div>
+      </div>
+    </div>
+  </section>
 <!-- ===== FOOTER ===== -->
 <footer class="hub-footer" role="contentinfo">
   <div class="grid">
@@ -3302,9 +3437,11 @@ ul, ol {
   
 </div>
 
-<!-- ==========================================
-     VIEW: #/agents
-     ========================================== -->
+
+
+  <!-- ==========================================
+       VIEW: #/agents
+       ========================================== -->
   <section class="view" id="view-agents">
     <div class="agents-wrap">
 
@@ -3420,7 +3557,8 @@ document.addEventListener('DOMContentLoaded', function(){
     '/philosophy': 'view-philosophy',
     '/assess': 'view-assess',
     '/terms': 'view-terms',
-    '/privacy': 'view-privacy'
+    '/privacy': 'view-privacy',
+    '/black-history': 'view-black-history'
   };
 
   var defaultRoute = '/';
@@ -5105,6 +5243,253 @@ window.aiq_toggleInternal=aiq_toggleInternal;
 
   render();
   calc();
+})();
+</script>
+
+<script id="bha-js">
+/* ===== BLACK HISTORY ARCHIVE (#/black-history) ===== */
+(function() {
+  'use strict';
+
+  var DATA = null, era = 'all', grade = 'all', query = '', openId = null;
+  var $ = function(id) { return document.getElementById(id); };
+  var grid = $('bhaGrid'), searchEl = $('bhaSearch'), erasEl = $('bhaEras'),
+      gradesEl = $('bhaGrades'), loadEl = $('bhaLoad'), errEl = $('bhaError'),
+      statsEl = $('bhaStats'), shownEl = $('bhaShown'), wordsEl = $('bhaWords'),
+      reader = $('bhaReader');
+  if (!grid || !searchEl || !erasEl || !gradesEl || !loadEl || !errEl || !reader) return;
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* --- markdown renderer (headings, tables, lists, quotes, hr, inline) --- */
+  function inline(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+      .replace(/\[\[([^\]]+)\]\]/g, '$1')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function md(src) {
+    var lines = src.split('\n'), out = [], i = 0;
+    var para = [], flushP = function() {
+      if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; }
+    };
+    while (i < lines.length) {
+      var L = lines[i];
+      if (/^#{1,6}\s/.test(L)) {
+        flushP();
+        var level = L.match(/^#+/)[0].length, text = L.replace(/^#+\s*/, '');
+        out.push(level <= 2 ? '<h2>' + inline(text) + '</h2>' : '<h3>' + inline(text) + '</h3>');
+        i++; continue;
+      }
+      if (/^\s*\|/.test(L)) {
+        flushP();
+        var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+        var cells = function(r) { return r.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|'); };
+        if (rows.length > 1 && /^\s*\|[\s:|-]+\|?\s*$/.test(rows[1])) {
+          var head = cells(rows[0]), body = rows.slice(2);
+          out.push('<table><thead><tr>' + head.map(function(h){return '<th>'+inline(h.trim())+'</th>';}).join('') + '</tr></thead><tbody>');
+          for (var b = 0; b < body.length; b++) {
+            out.push('<tr>' + cells(body[b]).map(function(c){return '<td>'+inline(c.trim())+'</td>';}).join('') + '</tr>');
+          }
+          out.push('</tbody></table>');
+        } else {
+          for (var r2 = 0; r2 < rows.length; r2++) {
+            out.push('<p>' + inline(rows[r2].replace(/\|/g, ' · ').trim()) + '</p>');
+          }
+        }
+        continue;
+      }
+      if (/^\s*([-*•]|\d+\.)\s+/.test(L)) {
+        flushP();
+        var ordered = /^\s*\d+\./.test(L);
+        var items = [];
+        while (i < lines.length && /^\s*([-*•]|\d+\.)\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*([-*•]|\d+\.)\s+/, ''));
+          i++;
+          // continuation lines (indented, non-list)
+          while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*•]|\d+\.)\s+/.test(lines[i])) {
+            items[items.length - 1] += ' ' + lines[i].trim(); i++;
+          }
+        }
+        var tag = ordered ? 'ol' : 'ul';
+        out.push('<' + tag + '>' + items.map(function(t){return '<li>' + inline(t) + '</li>';}).join('') + '</' + tag + '>');
+        continue;
+      }
+      if (/^\s*>\s?/.test(L)) {
+        flushP();
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
+        out.push('<blockquote>' + inline(q.join(' ')) + '</blockquote>');
+        continue;
+      }
+      if (/^\s*(---+|\*\*\*+)\s*$/.test(L)) { flushP(); out.push('<hr>'); i++; continue; }
+      if (/^\s*$/.test(L)) { flushP(); i++; continue; }
+      para.push(L.trim()); i++;
+    }
+    flushP();
+    return out.join('\n');
+  }
+
+  /* --- data --- */
+  function load() {
+    loadEl.style.display = 'block';
+    errEl.style.display = 'none';
+    grid.innerHTML = '';
+    fetch('black-history.json', { cache: 'no-cache' })
+      .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j) {
+        if (!j || !j.cards || !j.cards.length) throw new Error('empty');
+        DATA = j;
+        buildChips();
+        render();
+        loadEl.style.display = 'none';
+      })
+      .catch(function() {
+        loadEl.style.display = 'none';
+        errEl.style.display = 'block';
+      });
+  }
+
+  function buildChips() {
+    var totalWords = 0;
+    for (var w = 0; w < DATA.cards.length; w++) totalWords += DATA.cards[w].words;
+    if (statsEl && !statsEl.childNodes.length) {
+      statsEl.innerHTML =
+        '<div class="bha-stat"><b>' + DATA.cards.length + '</b><span>Cards</span></div>' +
+        '<div class="bha-stat"><b>' + Math.round(totalWords / 1000) + 'k</b><span>Words</span></div>' +
+        '<div class="bha-stat"><b>8</b><span>Lenses per card</span></div>' +
+        '<div class="bha-stat"><b>200k</b><span>Years covered</span></div>';
+    }
+    var all = [{ key: 'all', label: 'All eras', count: DATA.cards.length }].concat(
+      DATA.dirs.filter(function(d) { return d.count > 0; }));
+    erasEl.innerHTML = all.map(function(d) {
+      return '<button type="button" class="bha-chip' + (d.key === 'all' ? ' on' : '') + '" data-era="' + esc(d.key) + '">' +
+        esc(d.label) + '<span class="n">' + d.count + '</span></button>';
+    }).join('');
+    var grades = [
+      { k: 'all', l: 'All grades' }, { k: 'A', l: 'A — primary' }, { k: 'B', l: 'B — reconstruction' },
+      { k: 'C', l: 'C — synthesis' }, { k: 'X', l: 'X — estimate' }, { k: 'mixed', l: 'mixed' }
+    ];
+    gradesEl.innerHTML = grades.map(function(g) {
+      return '<button type="button" class="bha-gchip' + (g.k === 'all' ? ' on' : '') + '" data-grade="' + g.k + '">' + g.l + '</button>';
+    }).join('');
+  }
+
+  function filtered() {
+    var q = query.toLowerCase();
+    return DATA.cards.filter(function(c) {
+      if (era !== 'all' && c.dir !== era) return false;
+      if (grade !== 'all' && c.grade !== grade) return false;
+      if (!q) return true;
+      return (c.title + ' ' + c.era + ' ' + c.lenses.join(' ') + ' ' + c.body).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function render() {
+    var cards = filtered();
+    var words = 0;
+    for (var w = 0; w < cards.length; w++) words += cards[w].words;
+    shownEl.innerHTML = '<span class="count">' + cards.length + '</span> of ' + DATA.cards.length + ' cards';
+    wordsEl.textContent = words.toLocaleString() + ' words in view';
+    if (!cards.length) { grid.innerHTML = '<div class="bha-empty">No card matches. Loosen the filters or the search.</div>'; return; }
+    grid.innerHTML = cards.map(function(c) {
+      return '<article class="bha-card" tabindex="0" data-id="' + esc(c.id) + '" role="button" aria-label="Open card: ' + esc(c.title) + '">' +
+        '<div class="bha-card-top"><span class="bha-card-era">' + esc(c.era) + '</span>' +
+        '<span class="bha-badge g-' + c.grade + '">' + esc(c.gradeRaw) + '</span></div>' +
+        '<h3 class="bha-card-title">' + esc(c.title) + '</h3>' +
+        (c.period ? '<div class="bha-card-period">' + esc(c.period) + '</div>' : '') +
+        '<div class="bha-card-lenses"><b>Lenses</b> — ' + c.lenses.map(esc).join(' · ') + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* --- reader --- */
+  function openCard(id) {
+    if (!DATA) return;
+    var c = null;
+    for (var i = 0; i < DATA.cards.length; i++) if (DATA.cards[i].id === id) { c = DATA.cards[i]; break; }
+    if (!c) return;
+    openId = id;
+    $('bhaCrumb').textContent = c.era + ' / ' + c.gradeRaw;
+    $('bhaRTitle').textContent = c.title;
+    $('bhaRSub').innerHTML = [c.period, c.region, c.words.toLocaleString() + ' words'].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ');
+    $('bhaRBody').innerHTML = md(c.body);
+    reader.classList.add('open');
+    reader.scrollTop = 0;
+    if (!REDUCED) {
+      reader.style.opacity = '0';
+      reader.style.transition = 'opacity 0.18s ease';
+      requestAnimationFrame(function() { reader.style.opacity = '1'; });
+    }
+    var closeBtn = $('bhaClose');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeCard() {
+    if (!openId) return;
+    openId = null;
+    reader.classList.remove('open');
+    reader.style.opacity = '';
+  }
+
+  /* --- wiring (all null-guarded) --- */
+  erasEl.addEventListener('click', function(e) {
+    var b = e.target.closest('.bha-chip');
+    if (!b) return;
+    era = b.getAttribute('data-era');
+    erasEl.querySelectorAll('.bha-chip').forEach(function(x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  gradesEl.addEventListener('click', function(e) {
+    var b = e.target.closest('.bha-gchip');
+    if (!b) return;
+    grade = b.getAttribute('data-grade');
+    gradesEl.querySelectorAll('.bha-gchip').forEach(function(x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  var deb = null;
+  searchEl.addEventListener('input', function() {
+    if (deb) clearTimeout(deb);
+    deb = setTimeout(function() { query = searchEl.value.trim(); render(); }, 140);
+  });
+  grid.addEventListener('click', function(e) {
+    var card = e.target.closest('.bha-card');
+    if (card) openCard(card.getAttribute('data-id'));
+  });
+  grid.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.bha-card');
+    if (card) { e.preventDefault(); openCard(card.getAttribute('data-id')); }
+  });
+  var closeBtn = $('bhaClose');
+  if (closeBtn) closeBtn.addEventListener('click', closeCard);
+  reader.addEventListener('click', function(e) {
+    if (e.target === reader || e.target.classList.contains('bha-reader-bar')) closeCard();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && openId) closeCard();
+  });
+  var retryBtn = $('bhaRetry');
+  if (retryBtn) retryBtn.addEventListener('click', load);
+
+  // lazy load on first entry to the view
+  var started = false;
+  function kick() {
+    if (started) return;
+    var view = document.getElementById('view-black-history');
+    if (view && view.classList.contains('active')) { started = true; load(); }
+  }
+  window.addEventListener('hashchange', kick);
+  var kickTimer = setInterval(kick, 400);
+  setTimeout(function() { clearInterval(kickTimer); kick(); }, 4000);
+  kick();
 })();
 </script>
 </body>
