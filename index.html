@@ -2853,7 +2853,7 @@ ul, ol {
         <div class="col-4">
           <div class="card card-accent-ember">
             <div class="card-title">"Where Do Your Hours Go?"</div>
-            <div class="card-sub">Assessment · from N$22,500 · indicative</div>
+            <div class="card-sub">Assessment · scoped to your business</div>
             <p class="card-body" style="text-align:center;">Maps where every person-hour goes. Output: ranked automation candidates, hours reclaimed, cost of inaction. Go ahead with the buildout and the assessment fee is credited against it. Your exact figure comes out of the hours audit form.</p>
           </div>
         </div>
@@ -4694,38 +4694,47 @@ const aiq_TIERS={
     "name": "Not Yet Ready",
     "description": "A few things need to be in place before we start. This is a plan to get there, not a rejection. Fix the gaps and come back.",
     "whatWeBuild": "First we get your records onto a computer your software company will let us connect to. We can show you how. Nothing gets built until that's done.",
-    "price": "N$22,500 assessment. Credited back in full against any build.",
+    "price": "Scoped to your operation — and credited in full against any build.",
     "nextStep": "Close the gaps above, then come back. Start with the information-access steps."
   },
   "T1": {
     "name": "Starter",
     "description": "You have enough to begin. One focused assistant will show real value fast and give you something to build on.",
     "whatWeBuild": "One assistant aimed at the single role or problem that hurts most. Installed on your own equipment, tested, with training and a year of support.",
-    "price": "From N$48,000 setup · N$4,800/mo. The N$22,500 assessment is credited in full.",
+    "price": "Scoped from your results: your figure comes out of the problem you named and the hours it costs. Assessment credited in full.",
     "nextStep": "Book a scoping call. We pin down that one assistant and how it plugs into your business."
   },
   "T2": {
     "name": "Department Ready",
     "description": "You have two systems to connect and a team ready to use it. That's enough for a proper department rollout.",
     "whatWeBuild": "A department assistant linking two of your systems, set up for your team, with training and a year of support.",
-    "price": "N$56,000–96,000 setup · N$6,400–12,800/mo. Assessment credited in full.",
+    "price": "Scoped from your results: linking two systems and equipping your team is real work — your figure reflects that scope. Assessment credited in full.",
     "nextStep": "Book a discovery call. We map your systems and how they join up."
   },
   "T3": {
     "name": "Full Build — Our Reference Level",
     "description": "You've got the systems, the data access, the senior buy-in, and a second system to compare against. This is the one we do best.",
     "whatWeBuild": "Assistants across several roles, joining your office system with your vehicles or other systems, on your own equipment, trained and supported for a year. The real win is matching what the office says happened with what your vehicles actually did — so you see which jobs actually make money.",
-    "price": "N$96,000–160,000 setup · N$12,800–24,000/mo. Assessment credited in full.",
+    "price": "Scoped from your results: a multi-role build across your systems, priced against the hours and jobs your answers named. Assessment credited in full.",
     "nextStep": "Book a discovery call and get ready to share access to your systems."
   },
   "T4": {
     "name": "MULTI-SITE BUSINESS",
     "description": "You run multiple sites with complex operations and a mandate from the top. That's a bigger build, done right.",
     "whatWeBuild": "A multi-site setup across locations and roles, with a clear roadmap and dedicated support.",
-    "price": "From N$160,000 setup, scoped per site · monthly by scope. Assessment credited in full.",
+    "price": "Scoped per site from your results: multi-site complexity gets its own roadmap and its own figure. Assessment credited in full.",
     "nextStep": "Book a strategy workshop and we design the multi-site roadmap together."
   }
 };
+function aiq_buildInvestmentLine(){
+  const co=aiq_answers.company||'your business';
+  let prob;
+  if(aiq_answers.q10>=8)prob='the high-cost problem you named';
+  else if(aiq_answers.q10>=5)prob='the recurring cost you named';
+  else prob='the hours your team loses';
+  const task=(aiq_answers.q14&&String(aiq_answers.q14).trim())?'“'+String(aiq_answers.q14).trim().substring(0,80)+'”':'the work that eats your staff';
+  return 'Priced per business, not per seat or hour. '+co+'’s figure comes out of '+prob+' and '+task+' — scoped after we review your answers, so you pay for your operation, never a standard package.';
+}
 let aiq_currentStep=0;
 let aiq_answers={};
 let aiq_rawPoints={};
@@ -5010,8 +5019,8 @@ function aiq_renderResults(){
   h+='<div class="score-scale"><div class="score-tick" style="left:'+scoreInt+'%"></div></div>';
   h+='</div>';
   h+='<div class="tier-badge '+tierClass+'">'+tier.name+'</div>';
-  h+='<h2>Your Results</h2>';
-  h+='<p class="subtitle">'+tier.description+'</p>';
+  h+='<h2>Your Results'+(aiq_answers.company?' — '+aiq_answers.company:'')+'</h2>';
+  h+='<p class="subtitle">'+(aiq_answers.contactName?'Prepared for '+aiq_answers.contactName+'. ':'')+tier.description+'</p>';
   h+='</div>';if(aiq_triggeredDQs.length>0){
     h+='<div class="results-section"><h3>What Needs to Change</h3>';
     aiq_triggeredDQs.forEach(dq=>{
@@ -5022,8 +5031,9 @@ function aiq_renderResults(){
   }
 
   h+='<div class="results-section"><h3>What We Would Build for You</h3><div class="opp-item">'+tier.whatWeBuild+'</div></div>';
+  h+='<div class="results-section"><h3>What Working With Us Means</h3><div class="opp-item">Every engagement is a working system on your own equipment — tested, not a deck. Your team gets training and a year of support, and your figure comes from your hours lost, not a rate card. Your data stays on your machines.</div></div>';
 
-  h+='<div class="results-section"><h3>What It Costs</h3><div class="opp-item">Priced per business, not per seat or hour. Your realistic figure comes out of the hours audit — fill in the short form and we\'ll come back with a quote for your operation.</div></div>';
+  h+='<div class="results-section"><h3>Your Investment</h3><div class="opp-item">'+aiq_buildInvestmentLine()+'</div></div>';
 
   h+='<div class="results-section"><h3>Your Strengths</h3><div class="opportunities">';
   opportunities.forEach(o=>{h+='<div class="opp-item">'+o+'</div>'});
@@ -5183,7 +5193,7 @@ function aiq_copySummary(){
   text+='Tier: '+tier.name+'\n\n';
   text+=''+tier.description+'\n\n';
   text+='What we would build: '+tier.whatWeBuild+'\n\n';
-  text+='Investment: '+tier.price+'\n\n';
+  text+='Investment: '+aiq_buildInvestmentLine()+'\n\n';
   text+='Recommended Next Step: '+tier.nextStep+'\n';
   navigator.clipboard.writeText(text).then(()=>{alert('Summary copied to clipboard.')}).catch(()=>{alert('Could not copy. Please select and copy the text manually.')});
 }
