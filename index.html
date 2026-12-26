@@ -2715,6 +2715,7 @@ ul, ol {
   <a href="#/philosophy" class="nav-link door-philosophy" data-route="/philosophy">Philosophy</a>
   <a href="#/assess" class="nav-link" data-route="/assess">Assess</a>
   <a href="#/black-history" class="nav-link" data-route="/black-history">Archive</a>
+  <a href="#/folklore" class="nav-link" data-route="/folklore">Folklore</a>
   <a href="https://gto.okinent.org" class="nav-link nav-leaf" rel="noopener">GTO Labs</a>
 </nav>
 
@@ -3555,6 +3556,91 @@ ul, ol {
       </div>
     </div>
   </section>
+<style id="folklore-css">
+/* ===== AFRICAN FOLKLORE ARCHIVE (#/folklore) — reuses bha-* house classes ===== */
+.fl-nostr-status { display:flex; align-items:center; gap:9px; justify-content:center; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-dim); margin-top:18px; }
+.fl-nostr-status .dot { width:7px; height:7px; border-radius:50%; background:var(--text-dim); flex-shrink:0; }
+.fl-nostr-status.live .dot { background:var(--green); box-shadow:0 0 8px rgba(var(--green-rgb),0.6); }
+.fl-nostr-status.seed .dot { background:var(--gold); }
+.fl-nostr-status a { color:var(--ember); text-decoration:none; }
+.fl-live-badge { font-family:var(--mono); font-size:0.54rem; letter-spacing:0.1em; padding:2px 7px; border-radius:2px; border:1px solid rgba(var(--green-rgb),0.5); color:var(--green); margin-left:7px; }
+.fl-upload { max-width:760px; margin:0 auto 80px; background:var(--surface); border:1px solid var(--hairline); border-radius:3px; padding:26px 26px 22px; }
+.fl-upload h2 { font-family:var(--serif); font-weight:500; font-size:1.5rem; margin:0 0 8px; }
+.fl-upload .fl-upload-sub { color:var(--text-dim); font-size:0.86rem; line-height:1.7; margin-bottom:18px; }
+.fl-field { margin-bottom:14px; }
+.fl-field label { display:block; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:6px; }
+.fl-field input, .fl-field select, .fl-field textarea { width:100%; background:var(--base); border:1px solid var(--hairline); border-radius:2px; color:var(--text); font-family:var(--mono); font-size:0.8rem; padding:10px 12px; outline:none; box-sizing:border-box; }
+.fl-field textarea { min-height:140px; resize:vertical; line-height:1.6; }
+.fl-field input:focus, .fl-field select:focus, .fl-field textarea:focus { border-color:rgba(var(--ember-rgb),0.7); }
+.fl-upload button { font-family:var(--mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--base); background:var(--ember); border:none; border-radius:999px; padding:11px 22px; cursor:pointer; transition:opacity 0.2s; }
+.fl-upload button:hover { opacity:0.85; }
+.fl-upload-result { margin-top:16px; font-family:var(--mono); font-size:0.72rem; line-height:1.7; color:var(--text-dim); word-break:break-all; }
+.fl-upload-result.ok { color:var(--green); }
+.fl-upload-result.err { color:var(--danger); }
+.fl-upload-result a { color:var(--ember); }
+.fl-upload-result textarea { width:100%; min-height:120px; background:var(--base); border:1px solid var(--hairline); color:var(--text); font-family:var(--mono); font-size:0.7rem; padding:10px; margin-top:8px; box-sizing:border-box; }
+</style>
+<section class="view" id="view-folklore" aria-label="African Folklore Archive">
+  <div class="bha-wrap">
+    <div class="bha-hero">
+      <div class="eyebrow">African Folklore Archive &mdash; live on Nostr by default</div>
+      <h1>Stories colonization<br>tried to erase.</h1>
+      <p class="lede">The oral corpora that mission schools, witchcraft ordinances, language bans, museum removals, and the &ldquo;no&nbsp;religion&nbsp;/&nbsp;no&nbsp;history&rdquo; frame tried to erase, rewrite, or shrink into &ldquo;folklore.&rdquo; Every card names the story, the erasure vector, and what survives. The archive reads public Nostr relays by default and grows without a redeploy &mdash; upload yours below.</p>
+      <div class="fl-nostr-status" id="flNostrStatus"><span class="dot"></span><span id="flNostrText">Connecting to relays&hellip;</span></div>
+    </div>
+    <div class="bha-controls">
+      <div class="bha-controls-row">
+        <input type="search" class="bha-search" id="flSearch" placeholder="Search stories &mdash; titles, cultures, regions, full text&hellip;" aria-label="Search the archive">
+        <div class="bha-grade-chips" id="flGrades" role="group" aria-label="Filter by evidence grade"></div>
+      </div>
+      <div class="bha-era-rail" id="flVectors" role="group" aria-label="Filter by erasure vector"></div>
+    </div>
+    <div class="bha-meta-line"><span id="flShown"></span><span id="flSource"></span></div>
+    <div class="bha-load" id="flLoad">OPENING THE ARCHIVE&hellip;</div>
+    <div class="bha-error" id="flError">The archive data did not load.<button class="bha-reader-close" id="flRetry" type="button">Retry</button></div>
+    <div class="bha-grid" id="flGrid"></div>
+
+    <div class="fl-upload">
+      <h2>Upload a story</h2>
+      <p class="fl-upload-sub">Tell a story colonization tried to erase. It is published to public Nostr relays as a signed event and appears in the archive for everyone &mdash; no account, no server, no gate. If you have a Nostr extension (Alby, nosflare), it signs with one click. Otherwise you get a signed-ready event to publish from any client.</p>
+      <form id="flUploadForm">
+        <div class="fl-field"><label for="flUpTitle">Title</label><input id="flUpTitle" required maxlength="120" placeholder="e.g. The tortoise and the fire &mdash; an Ibo tale"></div>
+        <div class="fl-field"><label for="flUpCulture">Culture / people</label><input id="flUpCulture" maxlength="80" placeholder="e.g. Igbo (Nigeria)"></div>
+        <div class="fl-field"><label for="flUpRegion">Region</label><input id="flUpRegion" maxlength="80" placeholder="e.g. West Africa"></div>
+        <div class="fl-field"><label for="flUpVector">Erasure vector</label>
+          <select id="flUpVector">
+            <option value="mission-framing">Mission-framing</option>
+            <option value="language-bans">Language-bans</option>
+            <option value="witchcraft-laws">Witchcraft-laws</option>
+            <option value="object-removal">Object-removal</option>
+            <option value="recoding">Recoding</option>
+            <option value="naming-and-slurs">Naming-and-slurs</option>
+            <option value="trauma-silence">Trauma-silence</option>
+            <option value="categorical-denial">Categorical-denial</option>
+          </select>
+        </div>
+        <div class="fl-field"><label for="flUpBody">The story &mdash; and what colonization did to it</label><textarea id="flUpBody" required placeholder="Tell the story. Then say what colonization tried to erase, rewrite, or silence &mdash; dated and located if you can."></textarea></div>
+        <button type="submit" id="flUpSubmit">Publish to Nostr</button>
+      </form>
+      <div class="fl-upload-result" id="flUpResult"></div>
+    </div>
+  </div>
+
+  <div class="bha-reader" id="flReader" role="dialog" aria-modal="true" aria-label="Story reader">
+    <div class="bha-reader-bar">
+      <div class="bha-reader-bar-in">
+        <div class="bha-reader-crumb" id="flCrumb"></div>
+        <button class="bha-reader-close" id="flClose" type="button">Close &times;</button>
+      </div>
+    </div>
+    <div class="bha-reader-inner">
+      <div class="bha-reader-sub" id="flRSub"></div>
+      <h1 id="flRTitle"></h1>
+      <div class="bha-md" id="flRBody"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FOOTER ===== -->
 <footer class="hub-footer" role="contentinfo">
   <div class="grid">
@@ -3721,7 +3807,8 @@ document.addEventListener('DOMContentLoaded', function(){
     '/assess': 'view-assess',
     '/terms': 'view-terms',
     '/privacy': 'view-privacy',
-    '/black-history': 'view-black-history'
+    '/black-history': 'view-black-history',
+    '/folklore': 'view-folklore'
   };
 
   var defaultRoute = '/';
@@ -5821,6 +5908,319 @@ window.aiq_toggleInternal=aiq_toggleInternal;
   var kickTimer = setInterval(kick, 400);
   setTimeout(function() { clearInterval(kickTimer); kick(); }, 4000);
   kick();
+})();
+</script>
+<script id="folklore-js">
+(function () {
+  'use strict';
+  var CACHE_KEY = 'okin-folklore-v1';
+  var DATA = null;            // seed corpus from folklore.json
+  var COMMUNITY = [];         // merged nostr events not in seed
+  var SEEN = {};              // dedupe by d-tag or event id
+  var query = '', grade = 'all', vector = 'all';
+  var nostr = { live: 0, events: 0, ws: [], anyOpen: false };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  var grid = $('flGrid'), loadEl = $('flLoad'), errEl = $('flError'),
+      shownEl = $('flShown'), srcEl = $('flSource'), searchEl = $('flSearch'),
+      gradesEl = $('flGrades'), vectorsEl = $('flVectors'),
+      statusEl = $('flNostrStatus'), statusTxt = $('flNostrText'),
+      reader = $('flReader'), rTitle = $('flRTitle'), rSub = $('flRSub'),
+      rBody = $('flRBody'), rCrumb = $('flCrumb'),
+      upForm = $('flUploadForm'), upResult = $('flUpResult');
+
+  /* ---- minimal markdown renderer for story bodies ---- */
+  function inline(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+  function mdToHtml(src) {
+    var lines = String(src || '').split('\n'), html = '', inList = false, para = [];
+    function flush() { if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } }
+    function closeList() { if (inList) { html += '</ul>'; inList = false; } }
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var h = ln.match(/^(#{1,3})\s+(.*)$/);
+      if (h) { flush(); closeList(); var l = h[1].length; html += '<h' + l + '>' + inline(h[2]) + '</h' + l + '>'; continue; }
+      var b = ln.match(/^\s*[-*]\s+(.*)$/);
+      if (b) { flush(); if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inline(b[1]) + '</li>'; continue; }
+      if (/^\s*$/.test(ln)) { flush(); closeList(); continue; }
+      para.push(ln);
+    }
+    flush(); closeList();
+    return html;
+  }
+
+  /* ---- cache ---- */
+  function readCache() {
+    try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  }
+  function writeCache(d) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  /* ---- combine seed + community into one list ---- */
+  function allStories() {
+    var seed = (DATA && DATA.stories) || [];
+    return seed.concat(COMMUNITY);
+  }
+
+  function filtered() {
+    var q = query.toLowerCase();
+    return allStories().filter(function (c) {
+      if (grade !== 'all' && c.grade !== grade) return false;
+      if (vector !== 'all' && c.vector !== vector) return false;
+      if (!q) return true;
+      return ((c.title || '') + ' ' + (c.culture || '') + ' ' + (c.region || '') + ' ' +
+              (c.vector || '') + ' ' + (c.body || '')).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function render() {
+    if (!grid) return;
+    var cards = filtered();
+    var seedN = (DATA && DATA.stories && DATA.stories.length) || 0;
+    var total = allStories().length;
+    if (shownEl) shownEl.innerHTML = '<span class="count">' + cards.length + '</span> of ' + total + ' stories';
+    if (srcEl) srcEl.textContent = seedN + ' curated · ' + COMMUNITY.length + ' live on Nostr';
+    if (!cards.length) { grid.innerHTML = '<div class="bha-empty">No story matches. Loosen the filters or the search.</div>'; return; }
+    grid.innerHTML = cards.map(function (c) {
+      var live = c.live ? '<span class="fl-live-badge">LIVE</span>' : '';
+      return '<article class="bha-card" tabindex="0" data-id="' + esc(c.id) + '" role="button" aria-label="Open story: ' + esc(c.title) + '">' +
+        '<div class="bha-card-top"><span class="bha-card-era">' + esc(c.culture || '') + '</span>' +
+        '<span class="bha-badge g-' + esc(c.grade || 'C') + '">' + esc(c.grade || 'C') + '</span></div>' +
+        '<h3 class="bha-card-title">' + esc(c.title) + live + '</h3>' +
+        (c.region ? '<div class="bha-card-period">' + esc(c.region) + '</div>' : '') +
+        '<div class="bha-card-lenses"><b>Erasure</b> — ' + esc(c.vector || 'unlabelled') + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function buildChips() {
+    if (gradesEl && !gradesEl.childNodes.length) {
+      var grades = [
+        { k: 'all', l: 'All grades' }, { k: 'A', l: 'A — primary' }, { k: 'B', l: 'B — convergence' },
+        { k: 'C', l: 'C — community/later' }, { k: 'X', l: 'X — unverifiable' }
+      ];
+      gradesEl.innerHTML = grades.map(function (g) {
+        return '<button type="button" class="bha-gchip' + (g.k === 'all' ? ' on' : '') + '" data-grade="' + g.k + '">' + g.l + '</button>';
+      }).join('');
+    }
+    if (vectorsEl && !vectorsEl.childNodes.length) {
+      var vs = ['all'].concat(((DATA && DATA.erasure_vectors) || []).map(function (v) { return v.name; }));
+      vectorsEl.innerHTML = vs.map(function (v) {
+        var label = v === 'all' ? 'All erasure vectors' : v;
+        return '<button type="button" class="bha-chip' + (v === 'all' ? ' on' : '') + '" data-vector="' + esc(v) + '">' + esc(label) + '</button>';
+      }).join('');
+    }
+  }
+
+  function applyData(d) {
+    DATA = d;
+    buildChips();
+    render();
+    if (loadEl) loadEl.style.display = 'none';
+    if (errEl) errEl.style.display = 'none';
+    connectNostr();
+  }
+
+  function revalidate() {
+    fetch('folklore.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.stories || !j.stories.length) throw new Error('empty');
+        writeCache(j);
+        if (!DATA) applyData(j);
+      })
+      .catch(function () {
+        if (!DATA) { if (loadEl) loadEl.style.display = 'none'; if (errEl) errEl.style.display = 'block'; }
+      });
+  }
+
+  function load() {
+    if (errEl) errEl.style.display = 'none';
+    var cached = readCache();
+    if (cached) { applyData(cached); }
+    else { if (loadEl) loadEl.style.display = 'block'; if (grid) grid.innerHTML = ''; }
+    revalidate();
+  }
+
+  /* ---- nostr status ---- */
+  function setStatus(mode, msg) {
+    if (!statusEl || !statusTxt) return;
+    statusEl.classList.remove('live', 'seed');
+    if (mode === 'live') { statusEl.classList.add('live'); statusTxt.innerHTML = msg || ('Live on Nostr — ' + nostr.live + ' relay' + (nostr.live > 1 ? 's' : '') + ' · ' + nostr.events + ' event' + (nostr.events !== 1 ? 's' : '') + ' merged'); }
+    else if (mode === 'seed') { statusEl.classList.add('seed'); statusTxt.innerHTML = 'Relays unreachable — showing the bundled seed corpus.'; }
+    else { statusTxt.textContent = msg || mode; }
+  }
+
+  function tagVal(tags, name) {
+    for (var i = 0; i < (tags || []).length; i++) if (tags[i][0] === name) return tags[i][1];
+    return '';
+  }
+
+  function mergeNostrEvent(ev) {
+    if (!ev || ev.kind !== 30023) return;
+    var tags = ev.tags || [];
+    var isArchive = false;
+    for (var i = 0; i < tags.length; i++) if (tags[i][0] === 't' && tags[i][1] === 'african-folklore') { isArchive = true; break; }
+    if (!isArchive) return;
+    var d = tagVal(tags, 'd') || ev.id;
+    if (SEEN[d]) return;
+    SEEN[d] = true;
+    // skip if it matches a seed story (same d-tag)
+    var seed = (DATA && DATA.stories) || [];
+    for (var s = 0; s < seed.length; s++) {
+      if (seed[s].nostr && seed[s].nostr.d === d) { SEEN[d] = true; nostr.events++; setStatus('live'); return; }
+    }
+    var title = tagVal(tags, 'title') || (ev.content || '').split('\n')[0].replace(/^#\s*/, '') || 'Untitled';
+    COMMUNITY.push({
+      id: 'nostr-' + ev.id.slice(0, 12),
+      slug: d,
+      title: title,
+      culture: tagVal(tags, 'culture') || '',
+      region: tagVal(tags, 'region') || '',
+      grade: 'C',
+      vector: (tagVal(tags, 'erasure') || 'unlabelled'),
+      body: ev.content || '',
+      live: true
+    });
+    nostr.events++;
+    setStatus('live');
+    render();
+  }
+
+  function connectNostr() {
+    var relays = (DATA && DATA.archive && DATA.archive.relays) || [];
+    if (!relays.length) { setStatus('seed'); return; }
+    relays.forEach(function (url, idx) {
+      var ws;
+      try { ws = new WebSocket(url, ['nostr']); } catch (e) { return; }
+      nostr.ws[idx] = ws;
+      ws.onopen = function () {
+        nostr.anyOpen = true;
+        nostr.live++;
+        try { ws.send(JSON.stringify(['REQ', 'fl' + idx, { kinds: [30023], '#t': ['african-folklore'] }])); } catch (e) {}
+        setStatus(nostr.events > 0 ? 'live' : 'connecting');
+      };
+      ws.onmessage = function (m) {
+        var arr; try { arr = JSON.parse(m.data); } catch (e) { return; }
+        if ((arr[0] === 'EVENT' || arr[0] === 'event') && arr[2]) mergeNostrEvent(arr[2]);
+        if (arr[0] === 'EOSE' || arr[0] === 'eose') { if (nostr.events === 0) setStatus('seed'); }
+      };
+      ws.onerror = function () {};
+      ws.onclose = function () { nostr.live--; };
+    });
+    setTimeout(function () { if (nostr.events === 0) setStatus('seed'); }, 7000);
+  }
+
+  /* ---- reader ---- */
+  function openStory(id) {
+    var c = null;
+    var all = allStories();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) { c = all[i]; break; }
+    if (!c || !reader) return;
+    if (rTitle) rTitle.textContent = c.title || '';
+    if (rSub) rSub.textContent = (c.culture ? c.culture + ' · ' : '') + (c.region ? c.region + ' · ' : '') + 'grade ' + (c.grade || 'C') + ' · ' + (c.vector || 'unlabelled') + (c.live ? ' · live on Nostr' : '');
+    if (rCrumb) rCrumb.textContent = 'African Folklore Archive';
+    if (rBody) rBody.innerHTML = mdToHtml(c.body || '');
+    reader.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReader() {
+    if (reader) reader.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  /* ---- upload ---- */
+  function buildEvent() {
+    var title = ($('flUpTitle') || {}).value || '';
+    var culture = ($('flUpCulture') || {}).value || '';
+    var region = ($('flUpRegion') || {}).value || '';
+    var vector = ($('flUpVector') || {}).value || '';
+    var body = ($('flUpBody') || {}).value || '';
+    var tags = [['t', 'african-folklore'], ['title', title]];
+    if (culture) tags.push(['culture', culture]);
+    if (region) tags.push(['region', region]);
+    if (vector) tags.push(['erasure', vector]);
+    tags.push(['d', 'folklore-' + (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || Date.now())]);
+    return { kind: 30023, content: '# ' + title + '\n\n' + body, tags: tags, created_at: Math.floor(Date.now() / 1000), pubkey: '' };
+  }
+
+  function publishToRelays(ev) {
+    var sent = 0;
+    nostr.ws.forEach(function (ws) {
+      try { if (ws && ws.readyState === 1) { ws.send(JSON.stringify(['EVENT', ev])); sent++; } } catch (e) {}
+    });
+    return sent;
+  }
+
+  function onSubmit(e) {
+    if (e) e.preventDefault();
+    if (!upResult) return;
+    var ev = buildEvent();
+    if (!ev.content.replace('# ', '').trim()) { upResult.className = 'fl-upload-result err'; upResult.textContent = 'The story is empty.'; return; }
+    upResult.className = 'fl-upload-result';
+    if (window.nostr && window.nostr.signEvent) {
+      upResult.textContent = 'Signing with your Nostr extension…';
+      window.nostr.signEvent(ev).then(function (signed) {
+        var sent = publishToRelays(signed);
+        upResult.className = 'fl-upload-result ok';
+        upResult.innerHTML = 'Published to ' + sent + ' relay' + (sent !== 1 ? 's' : '') + '. Event id <b>' + esc(signed.id.slice(0, 16)) + '</b>. It will appear in the archive for everyone once relays sync. <a href="#" onclick="location.reload();return false;">Refresh to see it</a>.';
+      }).catch(function (err) {
+        upResult.className = 'fl-upload-result err';
+        upResult.textContent = 'Signing failed: ' + err.message + '. Try the copy-and-publish path below.';
+      });
+    } else {
+      var json = JSON.stringify(ev, null, 1);
+      var uri = 'nostr:' + encodeURIComponent(json);
+      upResult.innerHTML = 'No Nostr extension detected. Copy this event and publish it from any nostr client (or paste into a relay with your own key):' +
+        '<textarea readonly>' + esc(json) + '</textarea>' +
+        '<div style="margin-top:8px">Or sign it in any client and send <code>["EVENT", &hellip;]</code> to the relays listed above.</div>';
+    }
+  }
+
+  /* ---- wiring (null-guarded per house discipline) ---- */
+  if (searchEl) searchEl.addEventListener('input', function () { query = searchEl.value; render(); });
+  if (gradesEl) gradesEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-grade]'); if (!b) return;
+    grade = b.getAttribute('data-grade');
+    gradesEl.querySelectorAll('[data-grade]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  if (vectorsEl) vectorsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vector]'); if (!b) return;
+    vector = b.getAttribute('data-vector');
+    vectorsEl.querySelectorAll('[data-vector]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  if (grid) grid.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-id]'); if (c) openStory(c.getAttribute('data-id'));
+  });
+  if (grid) grid.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var c = e.target.closest('[data-id]'); if (c) openStory(c.getAttribute('data-id')); }
+  });
+  if ($('flClose')) $('flClose').addEventListener('click', closeReader);
+  if (reader) reader.addEventListener('click', function (e) { if (e.target === reader) closeReader(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReader(); });
+  if ($('flRetry')) $('flRetry').addEventListener('click', function () { load(); });
+  if (upForm) upForm.addEventListener('submit', onSubmit);
+
+  /* ---- boot on route activation ---- */
+  function boot() { load(); }
+  // The hub calls showView on hashchange; we hook the same event.
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#/folklore') boot();
+  });
+  if (location.hash === '#/folklore') boot();
 })();
 </script>
 <script id="legal-js">

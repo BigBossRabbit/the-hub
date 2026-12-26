@@ -1,0 +1,394 @@
+{
+ "version": 1,
+ "cache_ver": 1,
+ "built": "2026-12-26T12:09:02Z",
+ "archive": {
+  "title": "African Folklore Archive",
+  "subtitle": "Stories colonization tried to erase — live on Nostr by default",
+  "npub": "npub1qpj2nh9s732qn038nqpkg7psyk37scjnn83hw2ujjrku45gzk3zs3w2ypq",
+  "relays": [
+   "wss://relay.damus.io",
+   "wss://nos.lol",
+   "wss://relay.snort.social"
+  ],
+  "tag": "african-folklore",
+  "kind": 30023
+ },
+ "stories": [
+  {
+   "id": "01_STORIES/africa-has-no-religion",
+   "slug": "africa-has-no-religion",
+   "title": "\"Africa has no religion\" — the categorical denial that erased the frame",
+   "culture": "continent-wide (the colonial frame; recovery by Tempels and Mbiti)",
+   "region": "Pan-African",
+   "period": "mission/colonial frame 19th–mid-20th c.; recovery 1945–1969",
+   "grade": "A",
+   "erasure_vector": "categorical-denial",
+   "body": "# \"Africa has no religion\" — the categorical denial that erased the frame\n\n## The story\n\nThe mission and colonial frame carried a claim: **Africa has no religion** — that Africans had no\ntheology, no sacred system, only \"custom\" or \"ethnology\". If Africa had no religion, then African\nstories were not scripture, not theology, not philosophy — they were *folklore*, a secularising\nlabel (the word \"folklore\" itself was coined by William Thoms in 1846, \"the lore of the old\ntimes\", and carried into colonial collecting as a diminutive).\n\nThis is the **root vector** of the whole archive. Every other erasure in this collection —\nmission-framing, the \"no history\" thesis, the witchcraft ordinances — rests on the prior denial\nthat the African stories belonged to a category worth keeping.\n\n## What colonization did\n\nThe denial is categorical, not textual. The colonial frame did not burn the stories so much as\nrefuse to give them a category: they were filed under \"folklore\", \"custom\", \"ethnology\" —\nbelow religion, below history, below philosophy. The stories survived; their *status* was erased.\n\n## The recovery\n\n- **Placide Tempels**, *La Philosophie Bantu* (1945) — argued the Bantu have a philosophy, an\n  ontology, a coherent system of being. The recovery begins here.\n- **John Mbiti**, *African Religions and Philosophy* (1969) — established African religion as a\n  field, against the \"no religion\" denial. The category was restored.\n\nThe recovery is the counter-evidence: once the category was restored, the stories could be read\nas what they were — cosmology, theology, philosophy — not as folklore.\n\n## What survives\n\nThe stories survive; the category is now restored. The damage was the decades in which the frame\nrefused the category. This card is the keystone of the archive — it names the erasure that makes\nthe other erasures possible.\n\n## Sources\n\n- William Thoms, coining \"folklore\" (1846) — the label's origin.\n- Placide Tempels, *La Philosophie Bantu* (1945) — primary recovery text.\n- John Mbiti, *African Religions and Philosophy* (1969) — primary recovery text.\n- Cross-reference: Black-History-Archive [08_DAMAGE_LEDGER](../../Black-History-Archive/08_DAMAGE_LEDGER/), [epistemic-loss-ledger](../../Black-History-Archive/08_DAMAGE_LEDGER/epistemic-loss-ledger.md).\n\n## Open questions\n\n- The specific missionaries/officials who most clearly voiced \"no religion\" — named citations\n  open.\n- Whether Tempels' ontology is itself a European frame imposed on the Bantu — the recovery has\n  its own critics; open.",
+   "sources": [
+    "William Thoms, coining \"folklore\" (1846) — the label's origin.",
+    "Placide Tempels, *La Philosophie Bantu* (1945) — primary recovery text.",
+    "John Mbiti, *African Religions and Philosophy* (1969) — primary recovery text.",
+    "Cross-reference: Black-History-Archive [08_DAMAGE_LEDGER](../../Black-History-Archive/08_DAMAGE_LEDGER/), [epistemic-loss-ledger](../../Black-History-Archive/08_DAMAGE_LEDGER/epistemic-loss-ledger.md)."
+   ],
+   "open_questions": [
+    "The specific missionaries/officials who most clearly voiced \"no religion\" — named citations",
+    "Whether Tempels' ontology is itself a European frame imposed on the Bantu — the recovery has"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-africa-has-no-religion",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/amazigh-women-storytellers",
+   "slug": "amazigh-women-storytellers",
+   "title": "Amazigh women storytellers and the ban on public storytelling",
+   "culture": "Amazigh (Berber — North Africa; Algeria and Morocco)",
+   "region": "North Africa",
+   "period": "French colonial Algeria (19th–20th c.); post-independence Arabization",
+   "grade": "B",
+   "erasure_vector": "language-bans",
+   "body": "# Amazigh women storytellers and the ban on public storytelling\n\n## The story\n\nThe Amazigh (Berber) oral tradition carries a rich body of **wonder-tales** (*contes*) — tales of\njinn, transformed women, moral tests, and the uncanny — transmitted largely by **women**, often\nat weddings and women's gatherings. In Algeria and Morocco the women were the primary carriers\nof the tale tradition; the genres, the tellers, and the occasions are gendered and local.\n\n## What colonization did\n\n1. **The public-storytelling ban.** The French colonial authorities in Algeria **proscribed\n   storytelling in public places** during the colonisation — the tale was driven out of the\n   public square and into the private and the women's sphere. (Documented in the scholarship on\n   Algerian oral tradition; the ban is the documented vector.)\n2. **\"Oral literature, not literature.\"** colonial scholars framed the Berber tales as *oral\n   literature* rather than literature — a categorical dismissal (the same move as the\n   \"folklore\" label). The tales were not \"literature\" because they were not written, and the\n   women who carried them were not authors.\n3. **Arabization and language policy.** Post-independence, the Tamazight language was suppressed\n   in public life and schools (Algeria's Berber Spring of 1980; Tamazight not granted official\n   status until the 2010s; Morocco's Tamazight made official in the 2011 constitution). The\n   language policy is the long vector — the tales live in Tamazight, and the policy starved the\n   transmission.\n\n## What survives\n\nThe wonder-tale tradition survives in Tamazight, carried by women, and is now the subject of\nrecovering scholarship and revived festivals. The ban and the language policy are the documented\nerasure vectors; the survival is the counter-evidence.\n\n## Sources\n\n- Scholarship on Algerian oral tradition — the French ban on public storytelling.\n- André Basset and successors — the \"oral literature\" framing.\n- Algeria's Berber Spring (1980); Tamazight official status (Algeria 2010s; Morocco 2011).\n- Cross-reference: Black-History-Archive [moors-and-islamic-africa](../../Black-History-Archive/02_MOORS_AND_ISLAMIC_AFRICA/), [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md).\n\n## Open questions\n\n- The exact year and citation of the public-storytelling ban in Algeria — **named source open**.\n- The exact Tamazight official-status dates by country — verify before citing a year.",
+   "sources": [
+    "Scholarship on Algerian oral tradition — the French ban on public storytelling.",
+    "André Basset and successors — the \"oral literature\" framing.",
+    "Algeria's Berber Spring (1980); Tamazight official status (Algeria 2010s; Morocco 2011).",
+    "Cross-reference: Black-History-Archive [moors-and-islamic-africa](../../Black-History-Archive/02_MOORS_AND_ISLAMIC_AFRICA/), [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md)."
+   ],
+   "open_questions": [
+    "The exact year and citation of the public-storytelling ban in Algeria — **named source open**.",
+    "The exact Tamazight official-status dates by country — verify before citing a year."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-amazigh-women-storytellers",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/anansi-spider-tales",
+   "slug": "anansi-spider-tales",
+   "title": "Anansi and the spider-tale belt",
+   "culture": "Akan (Gold Coast / Ghana) — diaspora: Jamaican Anancy, Gullah Aunt Nancy, Br'er Rabbit",
+   "region": "West Africa → Caribbean / American South",
+   "period": "pre-colonial origin; diaspora transmission 17th–19th c.",
+   "grade": "B",
+   "erasure_vector": "recoding",
+   "body": "# Anansi and the spider-tale belt\n\n## The story\n\nAnansi is the Akan trickster spider — a weak body with a great mind, who wins everything he\nhunts. In the great cycle he goes to **Nyame**, the sky-god who owns all stories, and buys them\nfrom him: Anansi catches the hornet Mmobonsero, the python Onyame, the leopard, and the soldier\ncrab, and in exchange Nyame releases the stories (*anansesem*) to him. That is why the spider\nweb is called \"Anansi's stool\" — the stories hang in it like fruit. Anansi is a scholar as much\nas a cheat: he out-thinks, he out-persuades, and he is punished for his vanity as often as he\nwins.\n\nIn the diaspora the stories travel with the enslaved: **Anancy** in Jamaica, **Aunt Nancy** in\nthe South Carolina Lowcountry (Gullah), and — through Joel Chandler Harris's *Uncle Remus*\ncollections (1880s) — recast as **Br'er Rabbit** on the plantation. The trickster's function\nsurvives the name: the weak outwitting the strong, the tongue beating the fist.\n\n## What colonization did\n\nTwo vectors, both documented:\n\n1. **Mission-framing.** Missionaries labelled the tales \"pagan\" and \"devil's tales\" — stories of\n   a heathen spider could not be church-reading. The tales were not banned so much as\n   *discredited*, pushed out of the mission curriculum and into the bush.\n2. **Recoding.** Harris's *Uncle Remus* frame turned an African scholar-trickster into a\n   \"plantation\" comic figure in dialect — the same stories, re-housed in a sentimental\n   post-emancipation Southern voice. The content survived; the African authorship was washed\n   out of the frame. (This is the same recoding the Black-History-Archive grades in\n   [07_THEMES_WILLIAMS](../../Black-History-Archive/07_THEMES_WILLIAMS/) — the record is\n   rewritten by the recorder.)\n\n## What survives\n\nAnansi survived **because he needs no temple and no priesthood** — a performative tradition,\ntold anywhere, needing nothing but a teller. That is the structural reason the spider-tale belt\noutlasted the corpora that depended on shrines, initiations, or royal courts. It is live now in\ncaribbean and African-American storytelling, in book form, and in the living oral tradition\nacross West Africa.\n\n## Sources\n\n- The Akan anansesem cycle; Nyame/Anansi as recorded in collector accounts (Rattray and successors).\n- Joel Chandler Harris, *Uncle Remus: His Songs and His Sayings* (1880) — the recoding frame.\n- Gullah Aunt Nancy continuity, Lowcountry South Carolina.\n- Cross-reference: Black-History-Archive [recoding theme](../../Black-History-Archive/07_THEMES_WILLIAMS/).\n\n## Open questions\n\n- The Harris frame is the most widely circulated version and the most distorted — how much of the\n  dialect framing is Harris's and how much is field recording? Grade C on the *American* text.",
+   "sources": [
+    "The Akan anansesem cycle; Nyame/Anansi as recorded in collector accounts (Rattray and successors).",
+    "Joel Chandler Harris, *Uncle Remus: His Songs and His Sayings* (1880) — the recoding frame.",
+    "Gullah Aunt Nancy continuity, Lowcountry South Carolina.",
+    "Cross-reference: Black-History-Archive [recoding theme](../../Black-History-Archive/07_THEMES_WILLIAMS/)."
+   ],
+   "open_questions": [
+    "The Harris frame is the most widely circulated version and the most distorted — how much of the"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-anansi-spider-tales",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/benin-bronzes-narrative",
+   "slug": "benin-bronzes-narrative",
+   "title": "The Benin bronzes as narrative — the plaques that told stories, then went mute",
+   "culture": "Edo / Benin Kingdom (Nigeria)",
+   "region": "West Africa",
+   "period": "palace plaques pre-colonial; 1897 removal; returns 2022",
+   "grade": "A",
+   "erasure_vector": "object-removal",
+   "body": "# The Benin bronzes as narrative — the plaques that told stories, then went mute\n\n## The story\n\nThe Benin Kingdom (Edo, Nigeria) lined the palace of the **Oba** with bronze plaques and brass\nmasks — thousands of works, not decoration but **narrative**: the court ceremonies, the Oba's\nauthority, the arrival of the Portuguese, the wars, the cosmology. The plaques told the story of\nthe kingdom in metal. They were a library, and the library was read.\n\n## What colonization did\n\nThe **1897 Punitive Expedition** burned Benin city and removed thousands of objects — the\ncommonly cited figure is in the thousands (some accounts cite ~4,000–5,000; **Digital Benin**\ntraced **5,304** works across 146 collections — the precise removal count is contested, marked\nopen). The erasure vector is **object-removal plus context-stripping**:\n\n1. **Removal.** The plaques went to European and American museums — the narrative was physically\n   separated from the palace that read it.\n2. **Context-stripping.** In the museums the plaques became \"art\" — objects divorced from the\n   oral narrative that explained them. The story went mute; the object survived. This is the\n   same move as the \"folklore\" label: the content was kept, the meaning was discarded.\n3. **The burning.** The city itself was burned — the physical context of the narrative was\n   destroyed, not just relocated.\n\nThe **returns** (Germany and others repatriating to Nigeria, the 2022 transfers) are the partial\nreversal — objects going home, but the narrative context is still being reconstructed.\n\n## What survives\n\nThe objects survive (museums, and now returning homes). The narrative survives in Edo oral\ntradition and in the recovering scholarship that reads the plaques as story. The returns are\nongoing. The damage is the mute interval — the decades in which the plaques were objects without\ntheir story.\n\n## Sources\n\n- The 1897 Punitive Expedition records — primary.\n- **Digital Benin** — 5,304 works traced across 146 collections (the traceability record).\n- The 2022 repatriation transfers (Germany → Nigeria; Edo State returns).\n- Cross-reference: Black-History-Archive [resistance-armed](../../Black-History-Archive/04_COLONIZATION/resistance-armed.md), [land-alienation](../../Black-History-Archive/04_COLONIZATION/land-alienation-settler-economies.md).\n\n## Open questions\n\n- The exact removal count in 1897 (contested: ~4,000–5,000 commonly cited; Digital Benin traces\n  5,304 across all collections) — **contested, marked open**.\n- Which specific plaque narratives are now restored vs. still mute? Open.",
+   "sources": [
+    "The 1897 Punitive Expedition records — primary.",
+    "**Digital Benin** — 5,304 works traced across 146 collections (the traceability record).",
+    "The 2022 repatriation transfers (Germany → Nigeria; Edo State returns).",
+    "Cross-reference: Black-History-Archive [resistance-armed](../../Black-History-Archive/04_COLONIZATION/resistance-armed.md), [land-alienation](../../Black-History-Archive/04_COLONIZATION/land-alienation-settler-economies.md)."
+   ],
+   "open_questions": [
+    "The exact removal count in 1897 (contested: ~4,000–5,000 commonly cited; Digital Benin traces",
+    "Which specific plaque narratives are now restored vs. still mute? Open."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-benin-bronzes-narrative",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/dogon-nommo-sirius",
+   "slug": "dogon-nommo-sirius",
+   "title": "Dogon cosmology — the Nommo, the theark, and the contested Sirius",
+   "culture": "Dogon (Mali)",
+   "region": "West Africa",
+   "period": "recorded 1930s–40s (Griaule / Ogotemmêli)",
+   "grade": "B",
+   "erasure_vector": "recoding",
+   "body": "# Dogon cosmology — the Nommo, the theark, and the contested Sirius\n\n## The story\n\nMarcel Griaule (French anthropologist) worked with **Ogotemmêli**, a Dogon elder, in Mali in the\n1930s–40s, and published the material in *Conversations with Ogotemmêli* (English 1965) and\n*Le peuple Dogon* (1954). The Dogon cosmology carries: the **Nommo** (the twin ancestral beings,\nthe water spirits, the \"fishes\" who establish the world), the **theark** (the \"words\" or signs\nthat carry the hidden knowledge), the granary-of-the-world imagery, and the claim — popularised\nby Robert Temple's *The Sirius Mystery* (1976) — that the Dogon knew of **Sirius B** (the\ncompanion star, \"po keyn\", the heaviest and smallest thing) before its telescopic detection\n(1862).\n\n## What colonization did\n\nThe vector here is **mediation and contested authentication**, not outright erasure:\n\n1. **Mediation.** The Dogon voice reaches us through a French ethnographic frame. Griaule's books\n   present Ogotemmêli's account as filtered through the collector's questions and categories.\n   The \"conspiracy of silence\" — Ogotemmêli revealed the hidden knowledge only after Griaule\n   pressed him — means the record is a negotiation, not a transcription.\n2. **Object removal.** The Dogon masks and granary figures went to European museums; the\n   cosmology was separated from the objects that carried it.\n3. **The Sirius contest.** The claim that the Dogon knew Sirius B is contested: critics argue the\n   Dogon were describing Sirius's invisibility to the naked eye, not the companion, and that the\n   \"po keyn\" identification is an inference. The archive carries the contest rather than\n   settling it — the Nommo/theark pattern is well attested (B); the Sirius claim is weaker (C).\n\n## What survives\n\nThe cosmology survives in the Dogon oral tradition and in the Griaule/Ogotemmêli record. The\ncontested parts are flagged. The Dogon also faced Islamic and Saharan pressure on their practice,\nbut the erasure vector here is ethnographic mediation more than suppression.\n\n## Sources\n\n- Marcel Griaule, *Conversations with Ogotemmêli* (English 1965); *Le peuple Dogon* (1954).\n- Robert Temple, *The Sirius Mystery* (1976) — the popularisation.\n- Critiques of the Sirius-B claim (contested; named works open below).\n- Cross-reference: Black-History-Archive [moors-and-islamic-africa](../../Black-History-Archive/02_MOORS_AND_ISLAMIC_AFRICA/).\n\n## Open questions\n\n- The specific critiques of the Sirius-B claim (which scholars, which works) — **named sources\n  open**, marked unverified here.\n- How much of Ogotemmêli's account is Griaule's construction? Open.",
+   "sources": [
+    "Marcel Griaule, *Conversations with Ogotemmêli* (English 1965); *Le peuple Dogon* (1954).",
+    "Robert Temple, *The Sirius Mystery* (1976) — the popularisation.",
+    "Critiques of the Sirius-B claim (contested; named works open below).",
+    "Cross-reference: Black-History-Archive [moors-and-islamic-africa](../../Black-History-Archive/02_MOORS_AND_ISLAMIC_AFRICA/)."
+   ],
+   "open_questions": [
+    "The specific critiques of the Sirius-B claim (which scholars, which works) — **named sources",
+    "How much of Ogotemmêli's account is Griaule's construction? Open."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-dogon-nommo-sirius",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/gelede-yoruba-masquerade",
+   "slug": "gelede-yoruba-masquerade",
+   "title": "Gelede — the Yoruba festival of the mothers, driven underground",
+   "culture": "Yoruba (Nigeria; also Edo and neighbouring groups)",
+   "region": "West Africa",
+   "period": "pre-colonial origin; mission demonization 19th–20th c.",
+   "grade": "B",
+   "erasure_vector": "mission-framing",
+   "body": "# Gelede — the Yoruba festival of the mothers, driven underground\n\n## The story\n\n**Gelede** is a Yoruba masquerade festival that honours the power of women — \"our mothers\" — and\nthe senior women whose fertility and goodwill hold the community together. The Gelede masks are\nnotable for combining male and female elements, human and animal, and for an erotic register:\nthe festival acknowledges that the power of the mothers can carry the sorrows of the world, and\nmust not be slighted. It is a festival about the *work of women* in cosmology, performed in\nmask and song.\n\n## What colonization did\n\nMissionaries demonized Gelede as **pagan** and **devil worship** — the erotic masks and the\nfemale-centered cosmology were charged as idolatry. The festival was driven underground or\nabsorbed into Christianity and Islam; in some communities it was suppressed, in others it\nsurvived by folding into the new religions. The vector is **mission-framing**: the same\ndiscrediting move applied to Anansi, applied to a masquerade that centred women.\n\nThe gendered erasure is the sharper edge — Gelede honours mothers, and the mission frame that\ncalled it \"devil worship\" was a frame that also subordinate women's authority. The story and the\nsexism of its erasure are one vector.\n\n## What survives\n\nGelede survives in Yoruba practice and has been the subject of recovering scholarship and\nrevived performance. The demonization is documented in mission accounts; the survival is the\ncounter-evidence. The festival's female-centered cosmology is intact in the living tradition.\n\n## Sources\n\n- Yoruba Gelede tradition; scholarship on the masquerade.\n- Mission accounts of the \"pagan/idolatry\" charge.\n- Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md), [invention-of-the-tribe](../../Black-History-Archive/04_COLONIZATION/invention-of-the-tribe.md).\n\n## Open questions\n\n- The regional variation in the demonization (which communities suppressed vs. absorbed) — open.\n- The exact mission accounts naming Gelede — named citations open.",
+   "sources": [
+    "Yoruba Gelede tradition; scholarship on the masquerade.",
+    "Mission accounts of the \"pagan/idolatry\" charge.",
+    "Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md), [invention-of-the-tribe](../../Black-History-Archive/04_COLONIZATION/invention-of-the-tribe.md)."
+   ],
+   "open_questions": [
+    "The regional variation in the demonization (which communities suppressed vs. absorbed) — open.",
+    "The exact mission accounts naming Gelede — named citations open."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-gelede-yoruba-masquerade",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/herero-nama-war-memory",
+   "slug": "herero-nama-war-memory",
+   "title": "Herero and Nama war memory — the testimony the wind covered",
+   "culture": "Herero and Nama (German South West Africa / Namibia)",
+   "region": "Southern Africa (Namibia)",
+   "period": "1904–1908 genocide; testimony compiled 1918",
+   "grade": "A",
+   "erasure_vector": "trauma-silence",
+   "body": "# Herero and Nama war memory — the testimony the wind covered\n\n## The story\n\nIn 1904 the Herero revolted against German colonial rule in South West Africa. General Lothar\nvon Trotha issued the **Vernichtungsbefehl** (extermination order, October 1904): the Herero\ninside the colony were to be shot or driven into the desert. The Battle of Waterberg; the flight\ninto the Kavango; the **shark-island** (Auis) concentration camp where survivors were held and\nworked. The Nama were caught in the same machinery. The Herero population fell from roughly\n80,000 to roughly 15,000; the Nama from roughly 80,000 to roughly 20,000 (figures vary by\nsource — marked open below).\n\nThe Herero had **no word for genocide**. The event was carried in oral memory — songs, names of\nplaces, accounts of the flight — not in a category the colonial archive recognised.\n\n## What colonization did\n\n1. **Trauma-silence.** Survivors refused to speak of it for generations — the testimony that did\n   survive is fragile, and the silence is itself the record. The phrase carried in survivor and\n   later accounts is that \"the wind has blown sand over the footprints\" — the memory was there\n   and was buried, not absent.\n2. **Archive destruction.** The German colonial records were largely lost or destroyed; the\n   written record of the genocide is thinner than the event. The **Blue Book** (British, 1918)\n   compiled survivor testimony — it is a primary source, but it is a *selection*, compiled by\n   outsiders for outsiders.\n3. **The category gap.** Because there was no word for it, the colonial frame recorded the\n   Herero as having \"died out\" or \"been punished\" — not exterminated. The story and the category\n   were mismatched, and the category won in the archive.\n\n## What survives\n\nThe oral memory survives in Herero song, name, and later testimony; the Blue Book survives as a\nprimary compilation; the extermination order survives as a document. The *story* of the event\nsurvives in the tradition even where the archive failed to name it. This is local to OKIN —\nNamibia is the ground of this card, and the archive's own home.\n\n## Sources\n\n- Von Trotha's Vernichtungsbefehl (October 1904) — primary document.\n- The Blue Book (British, 1918) — compiled survivor testimony.\n- Herero and Nama oral tradition; later testimony collections.\n- Cross-reference: Black-History-Archive [herero-nama-genocide](../../Black-History-Archive/04_COLONIZATION/herero-nama-genocide.md).\n\n## Open questions\n\n- **Population figures vary by source** (Herero ~80,000→~15,000; Nama ~80,000→~20,000) — the\n  exact numbers are contested; marked open, not asserted as settled.\n- How much German archival material was destroyed versus never written? Open.",
+   "sources": [
+    "Von Trotha's Vernichtungsbefehl (October 1904) — primary document.",
+    "The Blue Book (British, 1918) — compiled survivor testimony.",
+    "Herero and Nama oral tradition; later testimony collections.",
+    "Cross-reference: Black-History-Archive [herero-nama-genocide](../../Black-History-Archive/04_COLONIZATION/herero-nama-genocide.md)."
+   ],
+   "open_questions": [
+    "**Population figures vary by source** (Herero ~80,000→~15,000; Nama ~80,000→~20,000) — the",
+    "How much German archival material was destroyed versus never written? Open."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-herero-nama-war-memory",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/witchcraft-ordinance-stories",
+   "slug": "witchcraft-ordinance-stories",
+   "title": "Witch-stories under the colonial witchcraft ordinances",
+   "culture": "East and Central Africa (Tanganyika, and colonial ordinances across the region)",
+   "region": "East Africa",
+   "period": "colonial ordinances, early 20th c.",
+   "grade": "B",
+   "erasure_vector": "witchcraft-laws",
+   "body": "# Witch-stories under the colonial witchcraft ordinances\n\n## The story\n\nAcross colonial East and Central Africa, the supernatural was not a separate register — witchcraft\n(*uchawi* in the Swahili sphere), sorcery, spirit-possessions, and the tales that explained them\nwere part of an integrated cosmology. The stories of witches, of the supernatural punishments,\nof the healers and the diviners, carried law, medicine, and morality at once.\n\n## What colonization did\n\nThe colonial state wrote **witchcraft ordinances** — legislation that defined, registered, and\ncriminalised \"occult knowledge\" and witchcraft practice. The effect on the stories:\n\n1. **The fire-tale becomes evidence.** A story told by the fire about a witch could now be\n   produced in a court — the tale was recast from cosmology to *evidence*, and the teller could\n   be examined. The supernatural narrative entered the colonial legal file.\n2. **The conflation.** Colonial law collapsed distinct categories — *uchawi* (witchcraft),\n   sorcery, spirit-possession — into a single legal \"witchcraft\", flattening the cosmology the\n   stories carried.\n3. **Clearance campaigns.** The ordinances fed \"clearance\" campaigns (the 1920s–50s) that\n   treated witchcraft as a problem to be removed — the stories were not just recorded but\n   legislated against.\n\nThe vector is **legal-coding**: the same move the Black-History-Archive grades in\n[legal-coding-and-native-authority](../../Black-History-Archive/04_COLONIZATION/legal-coding-and-native-authority.md) —\nthe colonial state rewrote the categories, and the stories were forced into the rewritten frame.\n\n## What survives\n\nThe stories survive in the living traditions and in the ethnographic record; the ordinances\nsurvive in the colonial legal archives. The conflation is the damage — the cosmology the stories\ncarried does not survive the legal category that replaced it.\n\n## Sources\n\n- Colonial witchcraft ordinances (Tanganyika and regional analogues) — primary legal record.\n- Scholarship on the *uchawi*/sorcery conflation.\n- Cross-reference: Black-History-Archive [legal-coding-and-native-authority](../../Black-History-Archive/04_COLONIZATION/legal-coding-and-native-authority.md), [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md).\n\n## Open questions\n\n- The exact titles, years, and jurisdictions of the ordinances — **named citations open**, marked\n  unverified here.\n- How many tales were lost to the legal frame versus transformed by it? Open.",
+   "sources": [
+    "Colonial witchcraft ordinances (Tanganyika and regional analogues) — primary legal record.",
+    "Scholarship on the *uchawi*/sorcery conflation.",
+    "Cross-reference: Black-History-Archive [legal-coding-and-native-authority](../../Black-History-Archive/04_COLONIZATION/legal-coding-and-native-authority.md), [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md)."
+   ],
+   "open_questions": [
+    "The exact titles, years, and jurisdictions of the ordinances — **named citations open**, marked",
+    "How many tales were lost to the legal frame versus transformed by it? Open."
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-witchcraft-ordinance-stories",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/xam-eland-trance-bleek-lloyd",
+   "slug": "xam-eland-trance-bleek-lloyd",
+   "title": "The /Xam eland and trance stories — salvage against a dying language",
+   "culture": "/Xam (San, Cape Colony)",
+   "region": "Southern Africa (South Africa)",
+   "period": "recorded 1870s; language now extinct",
+   "grade": "A",
+   "erasure_vector": "language-bans",
+   "body": "# The /Xam eland and trance stories — salvage against a dying language\n\n## The story\n\nWilhelm Bleek (linguist) and Lucy Lloyd collected narratives from captive San informants —\n**|Keema**, **//Kxau**, **!Omai**, **Teba**, **Gammamous** and others — held at the Bleek house\nin Cape Town in the 1870s. The collection runs to roughly **160 notebooks** of /Xam texts: the\neland stories, the trance/kagén healing dances, the Mantis, the tales of the cure-dance and of\nthe animal masters. //Kxau's eland narratives and the trance material are among the richest\nrecords of San cosmology in any language.\n\n## What colonization did\n\nThe erasure here is **language death and the near-annihilation of the San**. The /Xam people had\nbeen broken by disease, guns, and displacement across the 18th–19th centuries; the informants\nwere *captives*, not free tellers, and the language they spoke was already dying. The /Xam\nlanguage is now **extinct** — the notebooks are the primary record of it. Bleek and Lloyd were\nsalvage collectors: they recorded what was already being lost, and the archive at the University\nof Cape Town is the floor.\n\nThis is the counter-case to pure erasure — a *rescue* against erasure. The vector is still\nlanguage: the tales exist in /Xam, and when /Xam died, the tales lost their living voice. The\nnotebooks preserve the words; they cannot preserve the breath.\n\n## What survives\n\nThe Bleek–Lloyd archive survives (digitised, at the University of Cape Town). The /Xam language\nis extinct but recorded. The stories survive as text — and in the living traditions of other San\ngroups, though not in /Xam itself.\n\n## Sources\n\n- Wilhelm Bleek & Lucy Lloyd, the /Xam notebooks (c. 1870s), ~160 volumes — primary.\n- The informants: |Keema, //Kxau, !Omai, Teba, Gammamous — identified in the collection.\n- University of Cape Town Bleek–Lloyd archive (digitised).\n- Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md), [language](../../Black-History-Archive/04_COLONIZATION/).\n\n## Open questions\n\n- The exact date of the last /Xam speaker — **unverified here**, marked open.\n- How much of the collection is Bleek/Lloyd transcription artefact versus teller voice? Grade A\n  on the recording; the transliteration layer is a filter.",
+   "sources": [
+    "Wilhelm Bleek & Lucy Lloyd, the /Xam notebooks (c. 1870s), ~160 volumes — primary.",
+    "The informants: |Keema, //Kxau, !Omai, Teba, Gammamous — identified in the collection.",
+    "University of Cape Town Bleek–Lloyd archive (digitised).",
+    "Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md), [language](../../Black-History-Archive/04_COLONIZATION/)."
+   ],
+   "open_questions": [
+    "The exact date of the last /Xam speaker — **unverified here**, marked open.",
+    "How much of the collection is Bleek/Lloyd transcription artefact versus teller voice? Grade A"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-xam-eland-trance-bleek-lloyd",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/xhosa-cattle-killing-nongqawuse",
+   "slug": "xhosa-cattle-killing-nongqawuse",
+   "title": "Nongqawuse and the cattle-killing — the prophecy recast as \"delusion\"",
+   "culture": "Xhosa (Cape Colony)",
+   "region": "Southern Africa",
+   "period": "1856–1857; recorded and recast by colonial writers",
+   "grade": "A",
+   "erasure_vector": "recoding",
+   "body": "# Nongqawuse and the cattle-killing — the prophecy recast as \"delusion\"\n\n## The story\n\nIn 1856 a Xhosa girl, **Nongqawuse**, delivered a prophecy (through her uncle **Mhlakaza**):\nkill all the cattle, burn the grain stores, and the dead of the nation would rise, the cattle\nof the ancestors would return, and the Xhosa would be renewed — the colonial people would be\nswept into the sea. The nation obeyed. The cattle died. The grain rotted. The dead did not\nreturn. The Xhosa economy collapsed; colonial law and the Crown seized the vacant land. It is\none of the largest land transfers in African colonial history, and it began with a story told\nby a teenager.\n\n## What colonization did\n\nThe colonial record recast the prophecy as **\"the madness\"** or **\"the delusion\"** of a\nfanatical people — a psychological failure, not a cosmological one. The Xhosa themselves read it\nas a coherent religious-economic programme (a renewal, a return of the dead, a clearing of the\ncolonial order). The recoding is the erasure: the same event is a *delusion* in the colonial\nrecord and a *prophecy* in the tradition.\n\n**The naming vector:** Jeffrey Peires' research found that Mhlakaza — the prophet's uncle and\nthe channel of the prophecy — was baptised **\"Wilhelm Goliat\"**, a servant of the colonial\nmerchant/governor Merriman. The colonial record concealed the name and the role; the Xhosa\nprophetic authority was laundered through a colonial baptismal name. (Peires, *The Ghost of\nNongqawuse* — the finding is attributed to Peires; the year is unverified here, marked open.)\n\n## What survives\n\nThe prophecy survives in Xhosa oral tradition and in the later historiography that restored it\nas a coherent programme. The \"delusion\" frame is the colonial gloss; the tradition carries the\noriginal. The land seized after the cattle-killing is the material consequence — the story and\nthe dispossession are one event.\n\n## Sources\n\n- Contemporary colonial records (1856–57) — the \"delusion/madness\" framing.\n- Jeffrey Peires, *The Ghost of Nongqawuse* — the Goliat finding (year open, see below).\n- Xhosa oral tradition of the prophecy.\n- Cross-reference: Black-History-Archive [land-alienation](../../Black-History-Archive/04_COLONIZATION/land-alienation-settler-economies.md), [invention-of-the-tribe](../../Black-History-Archive/04_COLONIZATION/invention-of-the-tribe.md).\n\n## Open questions\n\n- The exact year and full citation of Peires' *The Ghost of Nongqawuse* — **unverified here**,\n  marked open. Do not cite a year until confirmed.\n- How much of the \"delusion\" framing is missionary report versus later historiography?",
+   "sources": [
+    "Contemporary colonial records (1856–57) — the \"delusion/madness\" framing.",
+    "Jeffrey Peires, *The Ghost of Nongqawuse* — the Goliat finding (year open, see below).",
+    "Xhosa oral tradition of the prophecy.",
+    "Cross-reference: Black-History-Archive [land-alienation](../../Black-History-Archive/04_COLONIZATION/land-alienation-settler-economies.md), [invention-of-the-tribe](../../Black-History-Archive/04_COLONIZATION/invention-of-the-tribe.md)."
+   ],
+   "open_questions": [
+    "The exact year and full citation of Peires' *The Ghost of Nongqawuse* — **unverified here**,",
+    "How much of the \"delusion\" framing is missionary report versus later historiography?"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-xhosa-cattle-killing-nongqawuse",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/xhosa-tales-theal",
+   "slug": "xhosa-tales-theal",
+   "title": "The Xhosa tales in Theal's Kaffir Folk-Lore",
+   "culture": "Xhosa (Cape Colony, South Africa)",
+   "region": "Southern Africa",
+   "period": "collected 1882/1886",
+   "grade": "A",
+   "erasure_vector": "naming-and-slurs",
+   "body": "# The Xhosa tales in Theal's Kaffir Folk-Lore\n\n## The story\n\nGeorge McCall Theal, Cape colonial archivist, published *Kaffir Folk-Lore* (1882) and *Bantu\nFolk-Lore* (1886) — collections of Xhosa *izinganiso* recast for a colonial readership. The\ntales carry the Xhosa moral and cosmological world: the relation between people and cattle, the\nsupernatural beings, the tales that teach restraint and courage.\n\n## What colonization did\n\nThree vectors in one body of work:\n\n1. **Naming.** The title word *Kaffir* is a Dutch/Portuguese-derived slur (originally \"infidel\" /\n   heathen) that became the standard colonial label for Xhosa speakers. The slur is baked into\n   the archive's own catalogue — the tales are filed under an insult.\n2. **The \"no history\" thesis.** Theal's *History of South Africa* argued the Bantu were without\n   history before the Europeans — the same frame that made African storytelling \"folklore\"\n   rather than history (see [recoding](../02_ERASURE_VECTORS/recoding-hamitic.md) and the\n   Black-History-Archive [Chancellor Williams](../../Black-History-Archive/00_CHANCELLOR_WILLIAMS/)\n   critique). The tales are recorded, but placed *below* the historical record.\n3. **Selection and sanitisation.** Theal selected and recast for colonial taste; the framing\n   softens what a Xhosa teller would have emphasised.\n\n## What survives\n\nThe Theal collections are primary in-period sources — they preserved Xhosa narrative at a moment\nof rupture (the cattle-killing aftermath, the land seizures). They are the floor of the Xhosa\nrecord; the living tradition and later scholarship build above them.\n\n## Sources\n\n- George McCall Theal, *Kaffir Folk-Lore* (1882); *Bantu Folk-Lore* (1886) — primary.\n- Theal, *History of South Africa* — the \"no history\" frame.\n- Cross-reference: Black-History-Archive [00_CHANCELLOR_WILLIAMS](../../Black-History-Archive/00_CHANCELLOR_WILLIAMS/).\n\n## Open questions\n\n- Which tales did Theal recast beyond recognition, and which are close to the teller's voice?\n  Grade A on the recording; the *fidelity* per tale is open.",
+   "sources": [
+    "George McCall Theal, *Kaffir Folk-Lore* (1882); *Bantu Folk-Lore* (1886) — primary.",
+    "Theal, *History of South Africa* — the \"no history\" frame.",
+    "Cross-reference: Black-History-Archive [00_CHANCELLOR_WILLIAMS](../../Black-History-Archive/00_CHANCELLOR_WILLIAMS/)."
+   ],
+   "open_questions": [
+    "Which tales did Theal recast beyond recognition, and which are close to the teller's voice?"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-xhosa-tales-theal",
+    "tag": "african-folklore",
+    "published": false
+   }
+  },
+  {
+   "id": "01_STORIES/zulu-nursery-tales-callaway",
+   "slug": "zulu-nursery-tales-callaway",
+   "title": "The Zulu nursery tales Callaway rescued",
+   "culture": "Zulu (Natal, South Africa)",
+   "region": "Southern Africa",
+   "period": "recorded 1868 (colonial period)",
+   "grade": "A",
+   "erasure_vector": "mission-framing",
+   "body": "# The Zulu nursery tales Callaway rescued\n\n## The story\n\nHenry Callaway — a Church Missionary Society missionary stationed at the Natal Mission —\npublished *Nursery Tales, Traditions, and Histories of the Zulu* in 1868. He collected\n*izinganiso* (stories) told to children, and framed them as \"nursery tales\" — small tales, for\nchildren, of a \"nursery\" people. The corpus includes the ancestral and cosmological material:\nreferences to **Unkulunkulu** (the first ancestor / creator figure), the descent of the cattle,\nand the moral tales that carried Zulu values.\n\n## What colonization did\n\nThe erasure pressure here is the **mission curriculum itself**. Mission schools taught Christian\ndoctrine and literacy in Zulu/English, displacing the oral corpus that carried Zulu cosmology.\nCallaway's own framing is part of the vector: calling them \"nursery tales\" is a diminutive —\nthe tales are treated as children's material, not as a philosophy. The same condescension that\nmade \"folklore\" a secularising label (see [categorical-denial](../02_ERASURE_VECTORS/)) is in\nthe title.\n\nBut Callaway is also a **rescue**. He recorded the tales *because* he believed they were being\nlost — his preface states the purpose explicitly: to give the young Zulu their own traditional\ntales alongside reading, so the corpus would not vanish entirely. The 1868 book is therefore\nboth a product of the mission frame and an act against the erasure it carried.\n\n## What survives\n\nThe Callaway corpus is a primary, in-period record — it is one of the earliest published\ncollections of Zulu narrative, and it preserved material that would otherwise be gone. The\nliving Zulu oral tradition continues; Callaway is the floor, not the ceiling.\n\n## Sources\n\n- Henry Callaway, *Nursery Tales, Traditions, and Histories of the Zulu* (1868) — primary,\n  published by the collector.\n- Callaway's preface (purpose: preserve the tales against loss).\n- Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md).\n\n## Open questions\n\n- How much of Callaway's Zulu orthography and framing altered the tales in transmission? Grade\n  A on the recording; the *purity* of the text against the mission frame is open.",
+   "sources": [
+    "Henry Callaway, *Nursery Tales, Traditions, and Histories of the Zulu* (1868) — primary,",
+    "Callaway's preface (purpose: preserve the tales against loss).",
+    "Cross-reference: Black-History-Archive [missions-and-schooling](../../Black-History-Archive/04_COLONIZATION/missions-and-schooling.md)."
+   ],
+   "open_questions": [
+    "How much of Callaway's Zulu orthography and framing altered the tales in transmission? Grade"
+   ],
+   "nostr": {
+    "kind": 30023,
+    "d": "folklore-zulu-nursery-tales-callaway",
+    "tag": "african-folklore",
+    "published": false
+   }
+  }
+ ],
+ "erasure_vectors": [
+  {
+   "id": "02_ERASURE_VECTORS/categorical-denial",
+   "name": "categorical-denial",
+   "title": "Categorical-denial — the root vector that makes the others possible",
+   "summary": "Categorical-denial",
+   "body": "# Categorical-denial\n\nThe root erasure. The mission and colonial frame claimed **Africa has no religion** — no\ntheology, no sacred system, only \"custom\" or \"ethnology\". If Africa had no religion, then\nAfrican stories were not scripture, theology, or philosophy — they were *folklore*, a\nsecularising label. The denial is categorical, not textual: the stories survived; their *status*\nwas erased. Every other vector in this ledger rests on this prior denial that the stories\nbelonged to a category worth keeping.\n\nThe recovery: **Tempels** (*La Philosophie Bantu*, 1945) and **Mbiti** (*African Religions and\nPhilosophy*, 1969) restored the category — once it was restored, the stories could be read as\ncosmology, theology, philosophy, not folklore.\n\n**See:** [\"Africa has no religion\"](../01_STORIES/africa-has-no-religion.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/language-bans",
+   "name": "language-bans",
+   "title": "Language-bans — the tales starved of their living voice",
+   "summary": "Language-bans",
+   "body": "# Language-bans\n\nThe tales live in language. When the language is banned, starved of schools, or displaced, the\ntales lose their living voice even if the words are recorded. The vectors:\n\n- **Mission orthographies** — collectors imposed writing systems that filtered the tales.\n- **Public-storytelling bans** — French colonial Algeria proscribed storytelling in public\n  places, driving the tale into the private and women's sphere.\n- **Arabization / language policy** — Tamazight suppressed in public life and schools post-\n  independence; the language of the wonder-tales starved.\n- **Language death** — /Xam extinct; the notebooks preserve the words, not the breath.\n\n**See:** [Amazigh women storytellers](../01_STORIES/amazigh-women-storytellers.md),\n[/Xam eland and trance](../01_STORIES/xam-eland-trance-bleek-lloyd.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/mission-framing",
+   "name": "mission-framing",
+   "title": "Mission-framing — the tales discredited as \"pagan\"",
+   "summary": "Mission-framing",
+   "body": "# Mission-framing\n\nThe stories were not so much banned as **discredited**. Missionaries labelled African tales\n\"pagan\", \"devil's tales\", or \"superstition\" — stories of a heathen spider or a female-centered\nmasquerade could not be church-reading. The tales were pushed out of the mission curriculum and\ninto the bush, where they survived precisely because they needed no temple.\n\nThe mechanism is the **mission curriculum**: schools taught Christian doctrine and literacy,\ndisplacing the oral corpus. The discrediting is categorical — the tales were kept but ranked\nbelow scripture.\n\n**See:** [Anansi](../01_STORIES/anansi-spider-tales.md), [Gelede](../01_STORIES/gelede-yoruba-masquerade.md),\n[Zulu nursery tales](../01_STORIES/zulu-nursery-tales-callaway.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/naming-and-slurs",
+   "name": "naming-and-slurs",
+   "title": "Naming-and-slurs — the archive filed under an insult",
+   "summary": "Naming-and-slurs",
+   "body": "# Naming-and-slurs\n\nThe label is part of the record. The tales were filed under names that carried the colonial\nframe:\n\n- **\"Kaffir\"** — a Dutch/Portuguese-derived slur (\"infidel\"/heathen) that became the standard\n  colonial label; Theal's *Kaffir Folk-Lore* files Xhosa narrative under an insult.\n- **\"Wilhelm Goliat\"** — the colonial baptismal name that laundered Mhlakaza's prophetic\n  authority in the record.\n- **\"The delusion\" / \"the madness\"** — the naming of the cattle-killing that recast a prophecy\n  as a psychological failure.\n- **\"Folklore\"** — the secularising label itself (Thoms, 1846), which ranked the tales below\n  religion and history.\n\n**See:** [Xhosa tales / Theal](../01_STORIES/xhosa-tales-theal.md), [cattle-killing](../01_STORIES/xhosa-cattle-killing-nongqawuse.md),\n[categorical-denial](categorical-denial.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/object-removal",
+   "name": "object-removal",
+   "title": "Object-removal — the narrative separated from the object that carried it",
+   "summary": "Object-removal",
+   "body": "# Object-removal\n\nStories were carried in objects — masks, plaques, regalia, granary figures. When the objects went\nto European museums, the narrative was physically separated from the context that read it. The\nobject survived; the story went mute. Context-stripping is the damage: the content was kept, the\nmeaning was discarded. This is the same move as the \"folklore\" label.\n\n**See:** [Benin bronzes as narrative](../01_STORIES/benin-bronzes-narrative.md),\n[Dogon cosmology](../01_STORIES/dogon-nommo-sirius.md) (masks to museums)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/recoding",
+   "name": "recoding",
+   "title": "Recoding — the same story, rewritten by the recorder",
+   "summary": "Recoding",
+   "body": "# Recoding\n\nThe content survived; the meaning was rewritten by the recorder. The vectors:\n\n- **The \"no history\" thesis** — Theal and the colonial frame argued the Bantu were without\n  history before the Europeans; African storytelling was placed *below* the historical record.\n- **The Hamitic hypothesis** — the recoding that attributed African achievement to incoming\n  (non-African) peoples, erasing African authorship.\n- **The plantation recoding** — Harris's *Uncle Remus* frame turned Anansi, the African\n  scholar-trickster, into a \"plantation\" comic figure in dialect; the African authorship was\n  washed out of the frame.\n- **The \"delusion\" recoding** — the cattle-killing prophecy recast as colonial \"madness\".\n\n**See:** [Anansi](../01_STORIES/anansi-spider-tales.md), [Xhosa tales / Theal](../01_STORIES/xhosa-tales-theal.md),\n[cattle-killing](../01_STORIES/xhosa-cattle-killing-nongqawuse.md), [Dogon](../01_STORIES/dogon-nommo-sirius.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/trauma-silence",
+   "name": "trauma-silence",
+   "title": "Trauma-silence — the memory buried, not absent",
+   "summary": "Trauma-silence",
+   "body": "# Trauma-silence\n\nSome stories were not erased by being rewritten but by being **unspeakable**. The Herero and\nNama survivors refused to speak of the genocide for generations — the testimony that survived is\nfragile, and the silence is itself the record. \"The wind has blown sand over the footprints\" —\nthe memory was there and was buried, not absent. The category gap compounds it: the Herero had\nno word for genocide, so the colonial frame recorded \"died out\" or \"punished\" instead of\n\"exterminated\". The archive destruction (lost German records) thins the written record below the\nevent.\n\n**See:** [Herero and Nama war memory](../01_STORIES/herero-nama-war-memory.md)."
+  },
+  {
+   "id": "02_ERASURE_VECTORS/witchcraft-laws",
+   "name": "witchcraft-laws",
+   "title": "Witchcraft-laws — the fire-tale becomes evidence",
+   "summary": "Witchcraft-laws",
+   "body": "# Witchcraft-laws\n\nColonial witchcraft ordinances defined, registered, and criminalised \"occult knowledge\". The\neffect: a story told by the fire about a witch could now be produced in a court — the tale was\nrecast from cosmology to **evidence**, and the teller could be examined. Colonial law collapsed\ndistinct categories (*uchawi*, sorcery, spirit-possession) into a single legal \"witchcraft\",\nflattening the cosmology the stories carried. Clearance campaigns (1920s–50s) treated witchcraft\nas a problem to be removed.\n\n**See:** [Witch-stories under the ordinances](../01_STORIES/witchcraft-ordinance-stories.md)."
+  }
+ ]
+}
