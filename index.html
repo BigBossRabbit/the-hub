@@ -6074,6 +6074,7 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     for (var i = 0; i < tags.length; i++) if (tags[i][0] === 't' && tags[i][1] === 'african-folklore') { isArchive = true; break; }
     if (!isArchive) return;
     var d = tagVal(tags, 'd') || ev.id;
+    if (d === 'folklore-test' || d.indexOf('folklore-rt') === 0) return; // skip seed-test scaffolding
     if (SEEN[d]) return;
     SEEN[d] = true;
     // skip if it matches a seed story (same d-tag)
