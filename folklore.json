@@ -1,11 +1,11 @@
 {
  "version": 1,
  "cache_ver": 1,
- "built": "2026-12-26T12:09:02Z",
+ "built": "2026-12-26T12:35:19Z",
  "archive": {
   "title": "African Folklore Archive",
   "subtitle": "Stories colonization tried to erase — live on Nostr by default",
-  "npub": "npub1qpj2nh9s732qn038nqpkg7psyk37scjnn83hw2ujjrku45gzk3zs3w2ypq",
+  "npub": "npub1tuh5scrr8xyjplgtyus8x4g7nvavy7wuplzk8duel8cq6s59jrusfey0ha",
   "relays": [
    "wss://relay.damus.io",
    "wss://nos.lol",
