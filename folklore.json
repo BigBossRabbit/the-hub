@@ -1,7 +1,7 @@
 {
  "version": 1,
  "cache_ver": 1,
- "built": "2026-12-26T12:35:19Z",
+ "built": "2026-12-26T12:41:06Z",
  "archive": {
   "title": "African Folklore Archive",
   "subtitle": "Stories colonization tried to erase — live on Nostr by default",
@@ -9,7 +9,7 @@
   "relays": [
    "wss://relay.damus.io",
    "wss://nos.lol",
-   "wss://relay.snort.social"
+   "wss://relay.primal.net"
   ],
   "tag": "african-folklore",
   "kind": 30023
