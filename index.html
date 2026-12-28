@@ -3579,6 +3579,11 @@ ul, ol {
 .fl-upload-result.err { color:var(--danger); }
 .fl-upload-result a { color:var(--ember); }
 .fl-upload-result textarea { width:100%; min-height:120px; background:var(--base); border:1px solid var(--hairline); color:var(--text); font-family:var(--mono); font-size:0.7rem; padding:10px; margin-top:8px; box-sizing:border-box; }
+.fl-zap { margin-top:26px; padding-top:20px; border-top:1px solid var(--hairline); }
+.fl-zap-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:0.74rem; letter-spacing:0.04em; background:rgba(var(--ember-rgb),0.12); border:1px solid rgba(var(--ember-rgb),0.55); color:var(--ember); padding:10px 16px; border-radius:3px; cursor:pointer; }
+.fl-zap-btn:hover { background:rgba(var(--ember-rgb),0.2); }
+.fl-zap-note { font-family:var(--mono); font-size:0.66rem; color:var(--text-dim); margin-top:10px; line-height:1.6; }
+.fl-zap-inv { font-family:var(--mono); font-size:0.66rem; word-break:break-all; background:var(--base); border:1px solid var(--hairline); padding:10px; margin-top:10px; color:var(--text); }
 </style>
 <section class="view" id="view-folklore" aria-label="African Folklore Archive">
   <div class="bha-wrap">
@@ -3620,6 +3625,7 @@ ul, ol {
           </select>
         </div>
         <div class="fl-field"><label for="flUpBody">The story &mdash; and what colonization did to it</label><textarea id="flUpBody" required placeholder="Tell the story. Then say what colonization tried to erase, rewrite, or silence &mdash; dated and located if you can."></textarea></div>
+        <div class="fl-field"><label for="flUpLud16">Lightning address &mdash; where your zaps land</label><input id="flUpLud16" maxlength="120" placeholder="e.g. yourname@getalby.com &mdash; readers zap you directly; we never hold the bitcoin"></div>
         <button type="submit" id="flUpSubmit">Publish to Nostr</button>
       </form>
       <div class="fl-upload-result" id="flUpResult"></div>
@@ -3637,6 +3643,7 @@ ul, ol {
       <div class="bha-reader-sub" id="flRSub"></div>
       <h1 id="flRTitle"></h1>
       <div class="bha-md" id="flRBody"></div>
+      <div class="fl-zap" id="flZap"></div>
     </div>
   </div>
 </section>
@@ -5932,7 +5939,7 @@ window.aiq_toggleInternal=aiq_toggleInternal;
       gradesEl = $('flGrades'), vectorsEl = $('flVectors'),
       statusEl = $('flNostrStatus'), statusTxt = $('flNostrText'),
       reader = $('flReader'), rTitle = $('flRTitle'), rSub = $('flRSub'),
-      rBody = $('flRBody'), rCrumb = $('flCrumb'),
+      rBody = $('flRBody'), rCrumb = $('flCrumb'), zapEl = $('flZap'),
       upForm = $('flUploadForm'), upResult = $('flUpResult');
 
   /* ---- minimal markdown renderer for story bodies ---- */
@@ -6092,7 +6099,10 @@ window.aiq_toggleInternal=aiq_toggleInternal;
       grade: 'C',
       vector: (tagVal(tags, 'erasure') || 'unlabelled'),
       body: ev.content || '',
-      live: true
+      live: true,
+      pubkey: ev.pubkey || '',
+      eventId: ev.id || '',
+      lud16: tagVal(tags, 'lud16') || ''
     });
     nostr.events++;
     setStatus('live');
@@ -6133,12 +6143,73 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     if (rSub) rSub.textContent = (c.culture ? c.culture + ' · ' : '') + (c.region ? c.region + ' · ' : '') + 'grade ' + (c.grade || 'C') + ' · ' + (c.vector || 'unlabelled') + (c.live ? ' · live on Nostr' : '');
     if (rCrumb) rCrumb.textContent = 'African Folklore Archive';
     if (rBody) rBody.innerHTML = mdToHtml(c.body || '');
+    if (zapEl) renderZap(c, zapEl);
     reader.style.display = 'flex';
     document.body.style.overflow = 'hidden';
   }
   function closeReader() {
     if (reader) reader.style.display = 'none';
     document.body.style.overflow = '';
+  }
+
+  /* ---- zap: direct-to-contributor lightning tips (NIP-57) ---- */
+  function archiveLud16() { return (DATA && DATA.archive && DATA.archive.lud16) || ''; }
+
+  function renderZap(c, host) {
+    var lud16 = c.lud16 || archiveLud16();
+    if (!lud16) {
+      host.innerHTML = '<div class="fl-zap-note">No lightning address is set for this story yet. Contributors can add theirs when they upload.</div>';
+      return;
+    }
+    host.innerHTML =
+      '<button class="fl-zap-btn" id="flZapBtn" type="button">&#9889; Zap the contributor</button>' +
+      '<div class="fl-zap-note">Goes straight to the contributor&rsquo;s own lightning address &mdash; ' + esc(lud16) + '. We never hold the bitcoin. A public zap receipt is left on the relays.</div>' +
+      '<div id="flZapOut"></div>';
+    var btn = $('flZapBtn');
+    if (btn) btn.addEventListener('click', function () { zapStory(c, lud16, $('flZapOut')); });
+  }
+
+  function zapStory(c, lud16, out) {
+    var parts = String(lud16).split('@');
+    if (parts.length !== 2 || !parts[0] || !parts[1]) { if (out) out.innerHTML = '<div class="fl-zap-note">Invalid lightning address.</div>'; return; }
+    var name = parts[0], domain = parts[1];
+    if (out) out.innerHTML = '<div class="fl-zap-note">Resolving lightning address&hellip;</div>';
+    fetch('https://' + domain + '/.well-known/lnurlp/' + encodeURIComponent(name))
+      .then(function (r) { return r.json(); })
+      .then(function (meta) {
+        if (!meta || !meta.callback) throw new Error('no lightning address endpoint');
+        var minMsat = parseInt(meta.minSendable || '1000', 10) || 1000;
+        var maxMsat = parseInt(meta.maxSendable || '2500000000', 10) || 2500000000;
+        var amt = prompt('Zap amount in sats (min ' + Math.ceil(minMsat / 1000) + '):', String(Math.ceil(minMsat / 1000)));
+        if (amt === null) return;
+        var sats = parseInt(amt, 10);
+        if (isNaN(sats) || sats <= 0) { if (out) out.innerHTML = '<div class="fl-zap-note">Enter a whole number of sats.</div>'; return; }
+        var msat = sats * 1000;
+        if (msat < minMsat || msat > maxMsat) { if (out) out.innerHTML = '<div class="fl-zap-note">Amount must be between ' + Math.ceil(minMsat / 1000) + ' and ' + Math.ceil(maxMsat / 1000) + ' sats.</div>'; return; }
+        var relays = (DATA && DATA.archive && DATA.archive.relays) || [];
+        var zapReq = { kind: 9734, created_at: Math.floor(Date.now() / 1000), tags: [['amount', String(msat)], ['relays', relays.join(',')]], content: 'Zap for: ' + (c.title || '') };
+        if (c.eventId) zapReq.tags.push(['e', c.eventId]);
+        var signer = (window.nostr && window.nostr.signEvent) ? window.nostr.signEvent(zapReq) : Promise.resolve(zapReq);
+        return signer.then(function (signed) {
+          var url = meta.callback + '?amount=' + msat + '&nostr=' + encodeURIComponent(JSON.stringify(signed));
+          return fetch(url).then(function (r) { return r.json(); });
+        });
+      })
+      .then(function (inv) {
+        if (!inv || !inv.pr) throw new Error('no invoice returned');
+        if (window.webln && window.webln.sendPayment) {
+          if (out) out.innerHTML = '<div class="fl-zap-note">Opening your lightning wallet&hellip;</div>';
+          return (window.webln.enable ? window.webln.enable() : Promise.resolve()).then(function () {
+            return window.webln.sendPayment(inv.pr);
+          }).then(function () {
+            if (out) out.innerHTML = '<div class="fl-zap-note">&#9889; Zap sent &mdash; it went straight to the contributor. A receipt is being published to the relays.</div>';
+          });
+        }
+        if (out) out.innerHTML = '<div class="fl-zap-note">Pay this lightning invoice in any wallet &mdash; it lands with the contributor directly:</div><div class="fl-zap-inv">' + esc(inv.pr) + '</div>';
+      })
+      .catch(function (err) {
+        if (out) out.innerHTML = '<div class="fl-zap-note">Zap failed: ' + esc(err.message || String(err)) + '</div>';
+      });
   }
 
   /* ---- upload ---- */
@@ -6148,10 +6219,12 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     var region = ($('flUpRegion') || {}).value || '';
     var vector = ($('flUpVector') || {}).value || '';
     var body = ($('flUpBody') || {}).value || '';
+    var lud16 = ($('flUpLud16') || {}).value || '';
     var tags = [['t', 'african-folklore'], ['title', title]];
     if (culture) tags.push(['culture', culture]);
     if (region) tags.push(['region', region]);
     if (vector) tags.push(['erasure', vector]);
+    if (lud16.trim()) tags.push(['lud16', lud16.trim()]);
     tags.push(['d', 'folklore-' + (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || Date.now())]);
     return { kind: 30023, content: '# ' + title + '\n\n' + body, tags: tags, created_at: Math.floor(Date.now() / 1000), pubkey: '' };
   }
