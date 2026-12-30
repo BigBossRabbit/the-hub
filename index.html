@@ -3584,6 +3584,7 @@ ul, ol {
 .fl-zap-btn:hover { background:rgba(var(--ember-rgb),0.2); }
 .fl-zap-note { font-family:var(--mono); font-size:0.66rem; color:var(--text-dim); margin-top:10px; line-height:1.6; }
 .fl-zap-inv { font-family:var(--mono); font-size:0.66rem; word-break:break-all; background:var(--base); border:1px solid var(--hairline); padding:10px; margin-top:10px; color:var(--text); }
+.fl-lock-msg { margin-top:18px; padding:12px 14px; border:1px solid rgba(var(--ember-rgb),0.4); border-radius:3px; font-family:var(--mono); font-size:0.7rem; color:var(--ember); background:rgba(var(--ember-rgb),0.08); line-height:1.6; }
 </style>
 <section class="view" id="view-folklore" aria-label="African Folklore Archive">
   <div class="bha-wrap">
@@ -3626,6 +3627,7 @@ ul, ol {
         </div>
         <div class="fl-field"><label for="flUpBody">The story &mdash; and what colonization did to it</label><textarea id="flUpBody" required placeholder="Tell the story. Then say what colonization tried to erase, rewrite, or silence &mdash; dated and located if you can."></textarea></div>
         <div class="fl-field"><label for="flUpLud16">Lightning address &mdash; where your zaps land</label><input id="flUpLud16" maxlength="120" placeholder="e.g. yourname@getalby.com &mdash; readers zap you directly; we never hold the bitcoin"></div>
+        <div class="fl-field"><label for="flUpUnlock">Unlock price (sats) &mdash; leave blank for free</label><input id="flUpUnlock" type="number" min="0" placeholder="e.g. 500 &mdash; readers zap this to unlock the full story"></div>
         <button type="submit" id="flUpSubmit">Publish to Nostr</button>
       </form>
       <div class="fl-upload-result" id="flUpResult"></div>
@@ -6102,7 +6104,8 @@ window.aiq_toggleInternal=aiq_toggleInternal;
       live: true,
       pubkey: ev.pubkey || '',
       eventId: ev.id || '',
-      lud16: tagVal(tags, 'lud16') || ''
+      lud16: tagVal(tags, 'lud16') || '',
+      unlock: parseInt(tagVal(tags, 'unlock') || '0', 10) || 0
     });
     nostr.events++;
     setStatus('live');
@@ -6142,7 +6145,16 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     if (rTitle) rTitle.textContent = c.title || '';
     if (rSub) rSub.textContent = (c.culture ? c.culture + ' · ' : '') + (c.region ? c.region + ' · ' : '') + 'grade ' + (c.grade || 'C') + ' · ' + (c.vector || 'unlabelled') + (c.live ? ' · live on Nostr' : '');
     if (rCrumb) rCrumb.textContent = 'African Folklore Archive';
-    if (rBody) rBody.innerHTML = mdToHtml(c.body || '');
+    if (rBody) {
+      var unlockN = parseInt(c.unlock, 10) || 0;
+      if (unlockN > 0 && !isUnlocked(c)) {
+        var teaserBody = (c.body || '').slice(0, 280);
+        rBody.innerHTML = mdToHtml(teaserBody + ((c.body || '').length > 280 ? '\n\n…' : '')) +
+          '<div class="fl-lock-msg">&#128274; This story is locked. Zap ' + esc(String(unlockN)) + ' sats to the contributor to unlock the full text.</div>';
+      } else {
+        rBody.innerHTML = mdToHtml(c.body || '');
+      }
+    }
     if (zapEl) renderZap(c, zapEl);
     reader.style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -6152,64 +6164,256 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     document.body.style.overflow = '';
   }
 
-  /* ---- zap: direct-to-contributor lightning tips (NIP-57) ---- */
-  function archiveLud16() { return (DATA && DATA.archive && DATA.archive.lud16) || ''; }
-
-  function renderZap(c, host) {
-    var lud16 = c.lud16 || archiveLud16();
-    if (!lud16) {
-      host.innerHTML = '<div class="fl-zap-note">No lightning address is set for this story yet. Contributors can add theirs when they upload.</div>';
-      return;
-    }
-    host.innerHTML =
-      '<button class="fl-zap-btn" id="flZapBtn" type="button">&#9889; Zap the contributor</button>' +
-      '<div class="fl-zap-note">Goes straight to the contributor&rsquo;s own lightning address &mdash; ' + esc(lud16) + '. We never hold the bitcoin. A public zap receipt is left on the relays.</div>' +
-      '<div id="flZapOut"></div>';
-    var btn = $('flZapBtn');
-    if (btn) btn.addEventListener('click', function () { zapStory(c, lud16, $('flZapOut')); });
+  /* ---- zap: direct-to-contributor lightning tips + zap-to-unlock (NIP-57) ---- */
+  function lud16Meta(lud16) {
+    return new Promise(function (resolve, reject) {
+      var parts = String(lud16 || '').split('@');
+      if (parts.length !== 2 || !parts[0] || !parts[1]) { reject(new Error('invalid lightning address')); return; }
+      fetch('https://' + parts[1] + '/.well-known/lnurlp/' + encodeURIComponent(parts[0]))
+        .then(function (r) { return r.json(); }).then(resolve).catch(reject);
+    });
   }
 
-  function zapStory(c, lud16, out) {
-    var parts = String(lud16).split('@');
-    if (parts.length !== 2 || !parts[0] || !parts[1]) { if (out) out.innerHTML = '<div class="fl-zap-note">Invalid lightning address.</div>'; return; }
-    var name = parts[0], domain = parts[1];
-    if (out) out.innerHTML = '<div class="fl-zap-note">Resolving lightning address&hellip;</div>';
-    fetch('https://' + domain + '/.well-known/lnurlp/' + encodeURIComponent(name))
-      .then(function (r) { return r.json(); })
-      .then(function (meta) {
-        if (!meta || !meta.callback) throw new Error('no lightning address endpoint');
-        var minMsat = parseInt(meta.minSendable || '1000', 10) || 1000;
-        var maxMsat = parseInt(meta.maxSendable || '2500000000', 10) || 2500000000;
+  function isUnlocked(c) {
+    try { return localStorage.getItem('fl-unlock-' + (c.eventId || c.id)) === '1'; } catch (e) { return false; }
+  }
+  function markUnlocked(c) {
+    try { localStorage.setItem('fl-unlock-' + (c.eventId || c.id), '1'); } catch (e) {}
+  }
+
+  function renderZap(c, host) {
+    var unlock = parseInt(c.unlock, 10) || 0;
+    var locked = unlock > 0 && !isUnlocked(c);
+    var lud16 = c.lud16 || '';
+    if (!lud16) {
+      host.innerHTML = '<div class="fl-zap-note">No lightning address is set for this story yet. Contributors add theirs when they upload.</div>';
+      return;
+    }
+    if (locked) {
+      host.innerHTML =
+        '<button class="fl-zap-btn" id="flZapBtn" type="button">&#9889; Zap ' + unlock + ' sats to unlock</button>' +
+        '<div class="fl-zap-note">Pays the contributor&rsquo;s own lightning address &mdash; ' + esc(lud16) + '. We never hold the bitcoin. Unlock is verified client-side from the public zap receipt.</div>' +
+        '<div id="flZapOut"></div>';
+      var b = $('flZapBtn');
+      if (b) b.addEventListener('click', function () { zapStory(c, lud16, $('flZapOut'), unlock, function () { openStory(c.id); }); });
+    } else {
+      host.innerHTML =
+        '<button class="fl-zap-btn" id="flZapBtn" type="button">&#9889; Zap the contributor</button>' +
+        '<div class="fl-zap-note">Goes straight to the contributor&rsquo;s own lightning address &mdash; ' + esc(lud16) + '. We never hold the bitcoin. A public zap receipt is left on the relays.</div>' +
+        '<div id="flZapOut"></div>';
+      var b2 = $('flZapBtn');
+      if (b2) b2.addEventListener('click', function () { zapStory(c, lud16, $('flZapOut'), 0, null); });
+    }
+  }
+
+  function zapStory(c, lud16, out, fixedSats, onUnlocked) {
+    lud16Meta(lud16).then(function (meta) {
+      if (!meta || !meta.callback) throw new Error('no lightning address endpoint');
+      var minMsat = parseInt(meta.minSendable || '1000', 10) || 1000;
+      var maxMsat = parseInt(meta.maxSendable || '2500000000', 10) || 2500000000;
+      var sats;
+      if (fixedSats > 0) {
+        sats = fixedSats;
+      } else {
         var amt = prompt('Zap amount in sats (min ' + Math.ceil(minMsat / 1000) + '):', String(Math.ceil(minMsat / 1000)));
-        if (amt === null) return;
-        var sats = parseInt(amt, 10);
-        if (isNaN(sats) || sats <= 0) { if (out) out.innerHTML = '<div class="fl-zap-note">Enter a whole number of sats.</div>'; return; }
-        var msat = sats * 1000;
-        if (msat < minMsat || msat > maxMsat) { if (out) out.innerHTML = '<div class="fl-zap-note">Amount must be between ' + Math.ceil(minMsat / 1000) + ' and ' + Math.ceil(maxMsat / 1000) + ' sats.</div>'; return; }
-        var relays = (DATA && DATA.archive && DATA.archive.relays) || [];
-        var zapReq = { kind: 9734, created_at: Math.floor(Date.now() / 1000), tags: [['amount', String(msat)], ['relays', relays.join(',')]], content: 'Zap for: ' + (c.title || '') };
-        if (c.eventId) zapReq.tags.push(['e', c.eventId]);
-        var signer = (window.nostr && window.nostr.signEvent) ? window.nostr.signEvent(zapReq) : Promise.resolve(zapReq);
-        return signer.then(function (signed) {
-          var url = meta.callback + '?amount=' + msat + '&nostr=' + encodeURIComponent(JSON.stringify(signed));
-          return fetch(url).then(function (r) { return r.json(); });
-        });
-      })
-      .then(function (inv) {
+        if (amt === null) return null;
+        sats = parseInt(amt, 10);
+      }
+      if (isNaN(sats) || sats <= 0) { if (out) out.innerHTML = '<div class="fl-zap-note">Enter a whole number of sats.</div>'; return null; }
+      var msat = sats * 1000;
+      if (msat < minMsat || msat > maxMsat) { if (out) out.innerHTML = '<div class="fl-zap-note">Amount must be between ' + Math.ceil(minMsat / 1000) + ' and ' + Math.ceil(maxMsat / 1000) + ' sats.</div>'; return null; }
+      var relays = (DATA && DATA.archive && DATA.archive.relays) || [];
+      var zapReq = { kind: 9734, created_at: Math.floor(Date.now() / 1000), tags: [['amount', String(msat)], ['relays', relays.join(',')]], content: 'Zap for: ' + (c.title || '') };
+      if (c.pubkey) zapReq.tags.push(['p', c.pubkey]);
+      if (c.eventId) zapReq.tags.push(['e', c.eventId]);
+      var signer = (window.nostr && window.nostr.signEvent) ? window.nostr.signEvent(zapReq) : Promise.resolve(zapReq);
+      return signer.then(function (signed) {
+        var url = meta.callback + '?amount=' + msat + '&nostr=' + encodeURIComponent(JSON.stringify(signed));
+        return fetch(url).then(function (r) { return r.json(); });
+      }).then(function (inv) {
         if (!inv || !inv.pr) throw new Error('no invoice returned');
         if (window.webln && window.webln.sendPayment) {
           if (out) out.innerHTML = '<div class="fl-zap-note">Opening your lightning wallet&hellip;</div>';
           return (window.webln.enable ? window.webln.enable() : Promise.resolve()).then(function () {
             return window.webln.sendPayment(inv.pr);
-          }).then(function () {
-            if (out) out.innerHTML = '<div class="fl-zap-note">&#9889; Zap sent &mdash; it went straight to the contributor. A receipt is being published to the relays.</div>';
-          });
+          }).then(function () { return 'paid'; });
         }
         if (out) out.innerHTML = '<div class="fl-zap-note">Pay this lightning invoice in any wallet &mdash; it lands with the contributor directly:</div><div class="fl-zap-inv">' + esc(inv.pr) + '</div>';
-      })
-      .catch(function (err) {
-        if (out) out.innerHTML = '<div class="fl-zap-note">Zap failed: ' + esc(err.message || String(err)) + '</div>';
+        return 'invoice';
       });
+    }).then(function (status) {
+      if (status === 'paid') {
+        if (fixedSats > 0) { tryUnlock(c, out, onUnlocked); }
+        else if (out) out.innerHTML = '<div class="fl-zap-note">&#9889; Zap sent &mdash; it went straight to the contributor. A receipt is being published to the relays.</div>';
+      }
+    }).catch(function (err) {
+      if (out) out.innerHTML = '<div class="fl-zap-note">Zap failed: ' + esc(err.message || String(err)) + '</div>';
+    });
+  }
+
+  /* ---- zap receipt verification (client-side, NIP-57) ---- */
+  function flHexToBytes(hex) {
+    var h = String(hex || '');
+    var b = new Uint8Array(h.length / 2);
+    for (var i = 0; i < b.length; i++) b[i] = parseInt(h.substr(i * 2, 2), 16);
+    return b;
+  }
+  var schnorrVerify = (function () {
+    var P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2Fn;
+    var N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
+    var GX = 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n;
+    var GY = 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n;
+    function mod(a, m) { return ((a % m) + m) % m; }
+    function modpow(a, e, m) { var r = 1n; a = mod(a, m); while (e > 0n) { if (e & 1n) r = mod(r * a, m); a = mod(a * a, m); e >>= 1n; } return r; }
+    function inv(a) { return modpow(a, P - 2n, P); }
+    function b2i(b) { var x = 0n; for (var i = 0; i < b.length; i++) x = (x << 8n) | BigInt(b[i]); return x; }
+    var INF = [0n, 1n, 0n];
+    function jDbl(p) {
+      var X = p[0], Y = p[1], Z = p[2];
+      if (Z === 0n) return INF;
+      var Y2 = mod(Y * Y, P), S = mod(4n * X * Y2, P), M = mod(3n * X * X, P);
+      var X3 = mod(M * M - 2n * S, P);
+      var Y3 = mod(M * (S - X3) - 8n * Y2 * Y2, P);
+      var Z3 = mod(2n * Y * Z, P);
+      return [X3, Y3, Z3];
+    }
+    function jAdd(p, q) {
+      var X1 = p[0], Y1 = p[1], Z1 = p[2], X2 = q[0], Y2 = q[1], Z2 = q[2];
+      if (Z1 === 0n) return q;
+      if (Z2 === 0n) return p;
+      var Z1Z1 = mod(Z1 * Z1, P), Z2Z2 = mod(Z2 * Z2, P);
+      var U1 = mod(X1 * Z2Z2, P), U2 = mod(X2 * Z1Z1, P);
+      var S1 = mod(Y1 * Z2 * Z2Z2, P), S2 = mod(Y2 * Z1 * Z1Z1, P);
+      if (U1 === U2) { if (S1 !== S2) return INF; return jDbl(p); }
+      var H = mod(U2 - U1, P), R = mod(S2 - S1, P), H2 = mod(H * H, P), HH = mod(H * H2, P), U1H2 = mod(U1 * H2, P);
+      var X3 = mod(R * R - HH - 2n * U1H2, P);
+      var Y3 = mod(R * (U1H2 - X3) - S1 * HH, P);
+      var Z3 = mod(H * Z1 * Z2, P);
+      return [X3, Y3, Z3];
+    }
+    function smul(k, pt) { var r = INF, a = pt, kk = k; while (kk > 0n) { if (kk & 1n) r = jAdd(r, a); a = jDbl(a); kk >>= 1n; } return r; }
+    function toAff(p) { var X = p[0], Y = p[1], Z = p[2]; if (Z === 0n) return null; var zi = inv(Z), zi2 = mod(zi * zi, P), zi3 = mod(zi2 * zi, P); return [mod(X * zi2, P), mod(Y * zi3, P)]; }
+    function liftX(xb) { var x = b2i(xb); if (x >= P) return null; var c = mod(x * x * x + 7n, P); var y = modpow(c, (P + 1n) / 4n, P); if (mod(y * y, P) !== c) return null; return [x, (y % 2n === 0n) ? y : P - y]; }
+    function sha256p(bytes) { return globalThis.crypto.subtle.digest('SHA-256', bytes).then(function (buf) { return new Uint8Array(buf); }); }
+    function tagged(tag, parts) {
+      var tb = new TextEncoder().encode(tag);
+      return sha256p(tb).then(function (th) {
+        var total = th.length * 2, i; for (i = 0; i < parts.length; i++) total += parts[i].length;
+        var buf = new Uint8Array(total);
+        buf.set(th, 0); buf.set(th, th.length);
+        var off = th.length * 2;
+        for (i = 0; i < parts.length; i++) { buf.set(parts[i], off); off += parts[i].length; }
+        return sha256p(buf);
+      });
+    }
+    return function (sigBytes, msgBytes, pkBytes) {
+      if (sigBytes.length !== 64 || msgBytes.length !== 32 || pkBytes.length !== 32) return Promise.resolve(false);
+      var r = b2i(sigBytes.subarray(0, 32)), s = b2i(sigBytes.subarray(32));
+      if (r >= P || s >= N) return Promise.resolve(false);
+      var Pt = liftX(pkBytes);
+      if (!Pt) return Promise.resolve(false);
+      return tagged('BIP0340/challenge', [sigBytes.subarray(0, 32), pkBytes, msgBytes]).then(function (eh) {
+        var e = mod(b2i(eh), N);
+        var sG = smul(s, [GX, GY, 1n]);
+        var eP = smul(mod(N - e, N), [Pt[0], Pt[1], 1n]);
+        var R = toAff(jAdd(sG, eP));
+        if (!R) return false;
+        if (R[1] % 2n !== 0n) return false;
+        return R[0] === r;
+      });
+    };
+  })();
+
+  function verifyEventSig(ev) {
+    try { return schnorrVerify(flHexToBytes(ev.sig), flHexToBytes(ev.id), flHexToBytes(ev.pubkey)); }
+    catch (e) { return Promise.resolve(false); }
+  }
+
+  function fetchReceipts(eventId) {
+    return new Promise(function (resolve) {
+      var relays = (DATA && DATA.archive && DATA.archive.relays) || [];
+      var got = [], pending = relays.length, done = false;
+      function finish() { if (done) return; done = true; resolve(got); }
+      if (!pending) { resolve(got); return; }
+      var t = setTimeout(finish, 6000);
+      relays.forEach(function (url, i) {
+        var ws, one = false;
+        function fin() { if (one) return; one = true; pending--; if (pending <= 0) { clearTimeout(t); finish(); } }
+        try { ws = new WebSocket(url, ['nostr']); } catch (e) { fin(); return; }
+        ws.onopen = function () { try { ws.send(JSON.stringify(['REQ', 'zr' + i, { kinds: [9735], '#e': [eventId] }])); } catch (e) {} };
+        ws.onmessage = function (m) { var a; try { a = JSON.parse(m.data); } catch (e) { return; } if (a[0] === 'EVENT' && a[2]) got.push(a[2]); if (a[0] === 'EOSE') { try { ws.close(); } catch (e) {} fin(); } };
+        ws.onerror = function () { fin(); };
+        ws.onclose = function () { fin(); };
+      });
+    });
+  }
+
+  function bolt11Msat(inv) {
+    var m = /^lnbc(lntb)?(\d+)([munp]?)/i.exec(String(inv || ''));
+    if (!m) return 0;
+    var n = parseInt(m[2], 10), u = (m[3] || '').toLowerCase();
+    if (u === 'm') return n * 100000000;
+    if (u === 'u') return n * 100000;
+    if (u === 'n') return n * 100;
+    if (u === 'p') return Math.floor(n / 10);
+    return n * 100000000000;
+  }
+
+  function verifyUnlock(c) {
+    var priceSats = parseInt(c.unlock, 10) || 0;
+    if (priceSats <= 0) return Promise.resolve(true);
+    if (isUnlocked(c)) return Promise.resolve(true);
+    if (!c.eventId || !c.pubkey) return Promise.resolve(false);
+    var nostrPubkey = '';
+    return lud16Meta(c.lud16).then(function (meta) { if (meta && meta.nostrPubkey) nostrPubkey = meta.nostrPubkey; }).catch(function () {}).then(function () {
+      return fetchReceipts(c.eventId);
+    }).then(function (receipts) {
+      var chain = Promise.resolve(false);
+      receipts.forEach(function (r) {
+        chain = chain.then(function (found) {
+          if (found) return true;
+          if (!r || r.kind !== 9735) return false;
+          if (nostrPubkey && r.pubkey !== nostrPubkey) return false;
+          return verifyEventSig(r).then(function (ok) {
+            if (!ok) return false;
+            var desc = tagVal(r.tags, 'description');
+            if (!desc) return false;
+            var zr; try { zr = JSON.parse(desc); } catch (e) { return false; }
+            if (!zr || zr.kind !== 9734) return false;
+            if (tagVal(zr.tags, 'p') !== c.pubkey) return false;
+            var eTag = tagVal(zr.tags, 'e');
+            if (eTag && eTag !== c.eventId) return false;
+            return verifyEventSig(zr).then(function (ok2) {
+              if (!ok2) return false;
+              var boltAmt = bolt11Msat(tagVal(r.tags, 'bolt11'));
+              var reqAmt = parseInt(tagVal(zr.tags, 'amount') || '0', 10) || 0;
+              var paidAmt = boltAmt > 0 ? boltAmt : reqAmt;
+              if (paidAmt < priceSats * 1000) return false;
+              markUnlocked(c);
+              return true;
+            });
+          });
+        });
+      });
+      return chain;
+    });
+  }
+
+  function tryUnlock(c, out, onUnlocked) {
+    var tries = 0;
+    function step() {
+      verifyUnlock(c).then(function (ok) {
+        if (ok) {
+          if (out) out.innerHTML = '<div class="fl-zap-note">&#9889; Unlocked &mdash; receipt verified.</div>';
+          if (onUnlocked) onUnlocked();
+          return;
+        }
+        tries++;
+        if (tries < 6) { setTimeout(step, 2000); }
+        else if (out) out.innerHTML = '<div class="fl-zap-note">Payment sent but the zap receipt isn&rsquo;t on the relays yet. Give it a moment and reopen this story.</div>';
+      });
+    }
+    step();
   }
 
   /* ---- upload ---- */
@@ -6225,6 +6429,8 @@ window.aiq_toggleInternal=aiq_toggleInternal;
     if (region) tags.push(['region', region]);
     if (vector) tags.push(['erasure', vector]);
     if (lud16.trim()) tags.push(['lud16', lud16.trim()]);
+    var unlockVal = parseInt(($('flUpUnlock') || {}).value || '0', 10) || 0;
+    if (unlockVal > 0) tags.push(['unlock', String(unlockVal)]);
     tags.push(['d', 'folklore-' + (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || Date.now())]);
     return { kind: 30023, content: '# ' + title + '\n\n' + body, tags: tags, created_at: Math.floor(Date.now() / 1000), pubkey: '' };
   }
