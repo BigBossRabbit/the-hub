@@ -6151,6 +6151,7 @@ window.aiq_toggleInternal=aiq_toggleInternal;
         var teaserBody = (c.body || '').slice(0, 280);
         rBody.innerHTML = mdToHtml(teaserBody + ((c.body || '').length > 280 ? '\n\n…' : '')) +
           '<div class="fl-lock-msg">&#128274; This story is locked. Zap ' + esc(String(unlockN)) + ' sats to the contributor to unlock the full text.</div>';
+        verifyUnlock(c).then(function (ok) { if (ok) openStory(c.id); });
       } else {
         rBody.innerHTML = mdToHtml(c.body || '');
       }
